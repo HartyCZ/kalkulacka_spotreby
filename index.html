@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulačka spotřeby paliva</title>
+    <meta name="description" content="Jednoduchá online kalkulačka spotřeby paliva, ceny cesty a rozpočítání nákladů mezi spolujezdce.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <button type="button" id="theme-toggle" class="theme-toggle" data-theme="light" aria-label="Tmavý režim" aria-pressed="false" title="Přepnout na tmavý režim">
+        <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb"></span>
+            <span class="theme-toggle-icon theme-icon-sun">
+                <svg class="theme-icon" viewBox="0 0 24 24" focusable="false">
+                    <circle cx="12" cy="12" r="4.5" fill="currentColor"></circle>
+                    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+                        <path d="M12 2v2.5"></path>
+                        <path d="m19.07 4.93-1.77 1.77"></path>
+                        <path d="M22 12h-2.5"></path>
+                        <path d="m19.07 19.07-1.77-1.77"></path>
+                        <path d="M12 22v-2.5"></path>
+                        <path d="m4.93 19.07 1.77-1.77"></path>
+                        <path d="M2 12h2.5"></path>
+                        <path d="m4.93 4.93 1.77 1.77"></path>
+                    </g>
+                </svg>
+            </span>
+            <span class="theme-toggle-icon theme-icon-moon">
+                <svg class="theme-icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M20.9 13A9 9 0 1 1 11 3a7 7 0 0 0 9.9 10Z" fill="currentColor"></path>
+                    <path d="m17.5 3.5.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7.7-1.6Z" fill="currentColor"></path>
+                </svg>
+            </span>
+        </span>
+    </button>
+    <main>
+        <header class="page-header">
+            <h1>Kalkulačka spotřeby paliva</h1>
+            <p id="theme-status" class="theme-status" aria-live="polite"></p>
+        </header>
+
+            <form id="trip">
+                <label>
+                    Název trasy (volitelné):
+                    <input type="text" id="route-name" placeholder="např. Domov -> Práce">
+                </label>
+
+                <label>
+                    Vzdálenost v jednom směru (km):
+                    <span class="number-counter">
+                        <button type="button" data-counter="distance" data-change="-1" aria-label="Snížit vzdálenost">−</button>
+                        <input type="number" id="distance" step="1" min="1" placeholder="100" required>
+                        <button type="button" data-counter="distance" data-change="1" aria-label="Zvýšit vzdálenost">+</button>
+                    </span>
+                </label>
+
+                <label class="round-trip-option">
+                    <input type="checkbox" id="round-trip">
+                    <span>Počítat i cestu zpět</span>
+                </label>
+
+                <label>
+                    Spotřeba (l / 100 km):
+                    <span class="number-counter">
+                        <button type="button" data-counter="consumption" data-change="-0.5" aria-label="Snížit spotřebu">−</button>
+                        <input type="number" id="consumption" step="0.5" min="4" placeholder="4" required>
+                        <button type="button" data-counter="consumption" data-change="0.5" aria-label="Zvýšit spotřebu">+</button>
+                    </span>
+                </label>
+
+                <label>
+                    Cena paliva (Kč / l):
+                    <span class="number-counter">
+                        <button type="button" data-counter="fuel-price" data-change="-0.1" aria-label="Snížit cenu paliva">−</button>
+                        <input type="number" id="fuel-price" step="0.1" min="36" placeholder="36.5" required>
+                        <button type="button" data-counter="fuel-price" data-change="0.1" aria-label="Zvýšit cenu paliva">+</button>
+                    </span>
+                </label>
+
+                <label>
+                    Počet osob v autě:
+                    <span class="passenger-counter">
+                        <button type="button" id="passengers-minus" aria-label="Odebrat osobu">−</button>
+                        <input type="number" id="passengers" min="1" max="6" value="1"placeholder="1" required>
+                        <button type="button" id="passengers-plus" aria-label="Přidat osobu">+</button>
+                    </span>
+                </label>
+
+                <div class="form-actions">
+                    <button type="submit">Spočítat a uložit</button>
+                    <button type="reset" id="reset-form" class="form-reset">Obnovit původní hodnoty</button>
+                </div>
+             </form>
+
+        <section id="result" class="card hidden">
+            <h2>Výsledek aktuální cesty</h2>
+            <p>
+                <span>Celková vzdálenost:</span>
+                <span class="result-value"><strong id="result-distance">0</strong><span>km</span></span>
+            </p>
+            <p>
+                <span>Spotřebované palivo:</span>
+                <span class="result-value"><strong id="result-liters">0</strong><span>l</span></span>
+            </p>
+            <p>
+                <span>Celková cena:</span>
+                <span class="result-value"><strong id="result-total">0</strong><span>Kč</span></span>
+            </p>
+            <p>
+                <span>Cena na osobu:</span>
+                <span class="result-value"><strong id="result-person">0</strong><span>Kč</span></span>
+            </p>
+            <div class="result-actions">
+                <button type="button" id="close-result" class="button-secondary">Zavřít</button>
+                <button type="button" id="save-route">Uložit trasu</button>
+                <button type="button" id="copy-result" class="button-copy">Sdílet výsledek</button>
+            </div>
+            <p id="copy-status" class="copy-status" aria-live="polite"></p>
+            <p id="save-status" class="save-status" aria-live="polite"></p>
+        </section>
+
+        <section id="saved-routes" class="saved-routes hidden">
+            <div class="saved-routes-header">
+                <h2>Uložené trasy</h2>
+                <button type="button" id="delete-all-routes" class="delete-all-routes">
+                    Smazat všechny
+                </button>
+            </div>
+            <p id="saved-routes-status" class="saved-routes-status" aria-live="polite"></p>
+            <ul id="saved-route-list"></ul>
+            <details id="older-routes" class="older-routes hidden">
+                <summary id="older-routes-summary"></summary>
+                <ul id="older-route-list"></ul>
+            </details>
+        </section>
+
+    </main>
+
+    <footer class="feedback-footer">
+        <div id="feedback-prompt" class="feedback-prompt hidden" role="status" aria-live="polite" aria-hidden="true">
+            <span>Máš tip na zlepšení? Napiš nám ho!</span>
+            <button type="button" id="close-feedback-prompt" class="feedback-prompt-close" aria-label="Zavřít upozornění">×</button>
+        </div>
+        <button type="button" id="feedback-open" class="feedback-trigger" aria-label="Poslat tip" title="Poslat tip">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v9a2.5 2.5 0 0 1-2.5 2.5h-8L5 22v-3.5A2.5 2.5 0 0 1 2.5 16V7A2.5 2.5 0 0 1 5 4.5Z"></path>
+            </svg>
+        </button>
+    </footer>
+
+    <div id="confirmation-overlay" class="confirm-overlay hidden">
+        <section
+            class="confirm-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirmation-title"
+            aria-describedby="confirmation-message"
+            tabindex="-1"
+        >
+            <h2 id="confirmation-title">Uložit novou trasu?</h2>
+            <p id="confirmation-message">Máš uložené 3 trasy. Nejstarší trasa se nahradí novou.</p>
+            <div class="confirm-actions">
+                <button type="button" id="cancel-confirmation" class="confirm-cancel">Zrušit</button>
+                <button type="button" id="accept-confirmation">Pokračovat</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="feedback-overlay" class="confirm-overlay hidden">
+        <section
+            class="confirm-dialog feedback-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="feedback-title"
+            aria-describedby="feedback-description"
+            tabindex="-1"
+        >
+            <button type="button" id="close-feedback" class="feedback-close" aria-label="Zavřít">×</button>
+            <h2 id="feedback-title">Poslat tip na zlepšení</h2>
+            <p id="feedback-description">
+                Napiš svůj návrh. Otevře se e-mail s předvyplněnou zprávou, kterou můžeš zkontrolovat a odeslat.
+            </p>
+            <form id="feedback-form" class="feedback-form">
+                <label for="feedback-message">Tvoje zpráva</label>
+                <textarea id="feedback-message" maxlength="1000" placeholder="Co by šlo zlepšit?" required></textarea>
+                <p id="feedback-status" class="feedback-status" aria-live="polite"></p>
+                <div class="confirm-actions feedback-actions">
+                    <button type="button" id="cancel-feedback" class="confirm-cancel">Zrušit</button>
+                    <a id="feedback-email" class="feedback-email" href="mailto:wextemko@gmail.com">Otevřít e-mail</a>
+                </div>
+            </form>
+        </section>
+    </div>
+
+</body>
+</html>
