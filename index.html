@@ -10,32 +10,40 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <button type="button" id="theme-toggle" class="theme-toggle" data-theme="light" aria-label="Tmavý režim" aria-pressed="false" title="Přepnout na tmavý režim">
-        <span class="theme-toggle-track" aria-hidden="true">
-            <span class="theme-toggle-thumb"></span>
-            <span class="theme-toggle-icon theme-icon-sun">
-                <svg class="theme-icon" viewBox="0 0 24 24" focusable="false">
-                    <circle cx="12" cy="12" r="4.5" fill="currentColor"></circle>
-                    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
-                        <path d="M12 2v2.5"></path>
-                        <path d="m19.07 4.93-1.77 1.77"></path>
-                        <path d="M22 12h-2.5"></path>
-                        <path d="m19.07 19.07-1.77-1.77"></path>
-                        <path d="M12 22v-2.5"></path>
-                        <path d="m4.93 19.07 1.77-1.77"></path>
-                        <path d="M2 12h2.5"></path>
-                        <path d="m4.93 4.93 1.77 1.77"></path>
-                    </g>
-                </svg>
+    <div class="top-controls">
+        <fieldset class="fuel-type-switch" aria-label="Druh pohonu">
+            <legend class="sr-only">Druh pohonu</legend>
+            <button type="button" class="fuel-type-option" data-fuel-type="benzin" aria-pressed="true">Benzín</button>
+            <button type="button" class="fuel-type-option" data-fuel-type="nafta" aria-pressed="false">Nafta</button>
+            <button type="button" class="fuel-type-option" data-fuel-type="elektro" aria-pressed="false">Elektro</button>
+        </fieldset>
+        <button type="button" id="theme-toggle" class="theme-toggle" data-theme="light" aria-label="Tmavý režim" aria-pressed="false" title="Přepnout na tmavý režim">
+            <span class="theme-toggle-track" aria-hidden="true">
+                <span class="theme-toggle-thumb"></span>
+                <span class="theme-toggle-icon theme-icon-sun">
+                    <svg class="theme-icon" viewBox="0 0 24 24" focusable="false">
+                        <circle cx="12" cy="12" r="4.5" fill="currentColor"></circle>
+                        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+                            <path d="M12 2v2.5"></path>
+                            <path d="m19.07 4.93-1.77 1.77"></path>
+                            <path d="M22 12h-2.5"></path>
+                            <path d="m19.07 19.07-1.77-1.77"></path>
+                            <path d="M12 22v-2.5"></path>
+                            <path d="m4.93 19.07 1.77-1.77"></path>
+                            <path d="M2 12h2.5"></path>
+                            <path d="m4.93 4.93 1.77 1.77"></path>
+                        </g>
+                    </svg>
+                </span>
+                <span class="theme-toggle-icon theme-icon-moon">
+                    <svg class="theme-icon" viewBox="0 0 24 24" focusable="false">
+                        <path d="M20.9 13A9 9 0 1 1 11 3a7 7 0 0 0 9.9 10Z" fill="currentColor"></path>
+                        <path d="m17.5 3.5.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7.7-1.6Z" fill="currentColor"></path>
+                    </svg>
+                </span>
             </span>
-            <span class="theme-toggle-icon theme-icon-moon">
-                <svg class="theme-icon" viewBox="0 0 24 24" focusable="false">
-                    <path d="M20.9 13A9 9 0 1 1 11 3a7 7 0 0 0 9.9 10Z" fill="currentColor"></path>
-                    <path d="m17.5 3.5.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7.7-1.6Z" fill="currentColor"></path>
-                </svg>
-            </span>
-        </span>
-    </button>
+        </button>
+    </div>
     <main>
         <header class="page-header">
             <h1>Kalkulačka spotřeby paliva</h1>
@@ -63,16 +71,20 @@
                 </label>
 
                 <label>
-                    Spotřeba (l / 100 km):
+                    <span id="consumption-label">Spotřeba (l / 100 km):</span>
                     <span class="number-counter">
-                        <button type="button" data-counter="consumption" data-change="-0.5" aria-label="Snížit spotřebu">−</button>
-                        <input type="number" id="consumption" step="0.5" min="4" placeholder="4" required>
-                        <button type="button" data-counter="consumption" data-change="0.5" aria-label="Zvýšit spotřebu">+</button>
+                        <button type="button" data-counter="consumption" data-change="-0.1" aria-label="Snížit spotřebu">−</button>
+                        <input type="number" id="consumption" step="0.1" min="4" placeholder="4" required>
+                        <button type="button" data-counter="consumption" data-change="0.1" aria-label="Zvýšit spotřebu">+</button>
                     </span>
                 </label>
+                <div class="car-profile">
+                    <button type="button" id="save-car-profile" class="save-car-profile">Uložit jako Moje auto</button>
+                    <span id="car-profile-status" class="car-profile-status" aria-live="polite">Moje auto: není nastaveno</span>
+                </div>
 
                 <label>
-                    Cena paliva (Kč / l):
+                    <span id="fuel-price-label">Cena paliva (Kč / l):</span>
                     <span class="number-counter">
                         <button type="button" data-counter="fuel-price" data-change="-0.1" aria-label="Snížit cenu paliva">−</button>
                         <input type="number" id="fuel-price" step="0.1" min="36" placeholder="36.5" required>
@@ -84,13 +96,13 @@
                     Počet osob v autě:
                     <span class="passenger-counter">
                         <button type="button" id="passengers-minus" aria-label="Odebrat osobu">−</button>
-                        <input type="number" id="passengers" min="1" max="6" value="1"placeholder="1" required>
+                        <input type="number" id="passengers" min="1" max="9" value="1" placeholder="1" required>
                         <button type="button" id="passengers-plus" aria-label="Přidat osobu">+</button>
                     </span>
                 </label>
 
                 <div class="form-actions">
-                    <button type="submit">Spočítat a uložit</button>
+                    <button type="submit">Spočítat</button>
                     <button type="reset" id="reset-form" class="form-reset">Obnovit původní hodnoty</button>
                 </div>
              </form>
@@ -102,8 +114,8 @@
                 <span class="result-value"><strong id="result-distance">0</strong><span>km</span></span>
             </p>
             <p>
-                <span>Spotřebované palivo:</span>
-                <span class="result-value"><strong id="result-liters">0</strong><span>l</span></span>
+                <span id="result-energy-label">Spotřebované palivo:</span>
+                <span class="result-value"><strong id="result-liters">0</strong><span id="result-energy-unit">l</span></span>
             </p>
             <p>
                 <span>Celková cena:</span>

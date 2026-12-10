@@ -6,6 +6,22 @@ function updatePassengerButtons() {
   const value = Number(passengersInput.value) || 1;
   minusButton.disabled = value <= Number(passengersInput.min);
   plusButton.disabled = value >= Number(passengersInput.max);
+  [minusButton, plusButton].forEach((button) => {
+    if (button.disabled) {
+      button.classList.remove("is-hovered", "is-pressed");
+      button.style.setProperty("background", "#94a3b8", "important");
+      button.style.setProperty("background-image", "none", "important");
+      button.style.setProperty("opacity", "0.45", "important");
+      button.style.setProperty("box-shadow", "none", "important");
+      button.style.setProperty("transform", "none", "important");
+    } else {
+      button.style.removeProperty("background");
+      button.style.removeProperty("background-image");
+      button.style.removeProperty("opacity");
+      button.style.removeProperty("box-shadow");
+      button.style.removeProperty("transform");
+    }
+  });
 }
 
 minusButton.addEventListener("click", (event) => {
@@ -18,6 +34,33 @@ plusButton.addEventListener("click", (event) => {
   event.stopPropagation();
   passengersInput.value = Math.min(Number(passengersInput.max), (Number(passengersInput.value) || 1) + 1);
   updatePassengerButtons();
+});
+
+[minusButton, plusButton].forEach((button) => {
+  button.addEventListener("pointerenter", () => {
+    if (!button.disabled) button.classList.add("is-hovered");
+  });
+
+  button.addEventListener("pointerleave", () => {
+    button.classList.remove("is-hovered");
+    button.classList.remove("is-pressed");
+  });
+
+  button.addEventListener("pointerdown", () => {
+    if (button.disabled) return;
+    [minusButton, plusButton].forEach((counterButton) => {
+      counterButton.classList.remove("is-pressed");
+    });
+    button.classList.add("is-pressed");
+  });
+
+  button.addEventListener("pointerup", () => {
+    button.classList.remove("is-pressed");
+  });
+
+  button.addEventListener("pointercancel", () => {
+    button.classList.remove("is-pressed");
+  });
 });
 
 passengersInput.addEventListener("input", updatePassengerButtons);
@@ -52,9 +95,55 @@ document.querySelectorAll(".number-counter").forEach((counter) => {
 
     minusButton.disabled = minimum !== null && currentValue <= minimum;
     plusButton.disabled = maximum !== null && currentValue >= maximum;
+    [minusButton, plusButton].forEach((button) => {
+      if (button.disabled) {
+        button.classList.remove("is-hovered", "is-pressed");
+        button.style.setProperty("background", "#94a3b8", "important");
+        button.style.setProperty("background-image", "none", "important");
+        button.style.setProperty("opacity", "0.45", "important");
+        button.style.setProperty("box-shadow", "none", "important");
+        button.style.setProperty("transform", "none", "important");
+      } else {
+        button.style.removeProperty("background");
+        button.style.removeProperty("background-image");
+        button.style.removeProperty("opacity");
+        button.style.removeProperty("box-shadow");
+        button.style.removeProperty("transform");
+      }
+    });
   }
 
   counter.querySelectorAll("[data-counter]").forEach((button) => {
+    button.addEventListener("pointerenter", () => {
+      if (!button.disabled) button.classList.add("is-hovered");
+    });
+
+    button.addEventListener("pointerleave", () => {
+      button.classList.remove("is-hovered");
+      button.classList.remove("is-pressed");
+    });
+
+    button.addEventListener("pointerdown", (event) => {
+      if (button.disabled) return;
+      counter.querySelectorAll("[data-counter]").forEach((counterButton) => {
+        counterButton.classList.remove("is-pressed");
+      });
+      button.classList.add("is-pressed");
+      event.stopPropagation();
+    });
+
+    button.addEventListener("pointerleave", () => {
+      button.classList.remove("is-pressed");
+    });
+
+    button.addEventListener("pointerup", () => {
+      button.classList.remove("is-pressed");
+    });
+
+    button.addEventListener("pointercancel", () => {
+      button.classList.remove("is-pressed");
+    });
+
     button.addEventListener("click", (event) => {
       event.stopPropagation();
       const step = Number(button.dataset.change);
@@ -83,10 +172,15 @@ const tripForm = document.querySelector("#trip");
 const resultSection = document.querySelector("#result");
 const resultDistance = document.querySelector("#result-distance");
 const resultLiters = document.querySelector("#result-liters");
+const resultEnergyLabel = document.querySelector("#result-energy-label");
+const resultEnergyUnit = document.querySelector("#result-energy-unit");
 const resultTotal = document.querySelector("#result-total");
 const resultPerson = document.querySelector("#result-person");
 const routeNameInput = document.querySelector("#route-name");
 const roundTripInput = document.querySelector("#round-trip");
+const consumptionInput = document.querySelector("#consumption");
+const saveCarProfileButton = document.querySelector("#save-car-profile");
+const carProfileStatus = document.querySelector("#car-profile-status");
 const saveRouteButton = document.querySelector("#save-route");
 const copyResultButton = document.querySelector("#copy-result");
 const saveStatus = document.querySelector("#save-status");
@@ -105,6 +199,11 @@ const cancelConfirmationButton = document.querySelector("#cancel-confirmation");
 const acceptConfirmationButton = document.querySelector("#accept-confirmation");
 const themeToggleButton = document.querySelector("#theme-toggle");
 const themeStatus = document.querySelector("#theme-status");
+const fuelTypeButtons = document.querySelectorAll(".fuel-type-option");
+const consumptionLabel = document.querySelector("#consumption-label");
+const fuelPriceLabel = document.querySelector("#fuel-price-label");
+const fuelPriceInput = document.querySelector("#fuel-price");
+const resetFormButton = document.querySelector("#reset-form");
 const feedbackOpenButton = document.querySelector("#feedback-open");
 const feedbackPrompt = document.querySelector("#feedback-prompt");
 const closeFeedbackPromptButton = document.querySelector("#close-feedback-prompt");
@@ -123,6 +222,173 @@ let feedbackPromptShowTimer;
 let feedbackPromptHideTimer;
 let feedbackPromptCloseTimer;
 let feedbackPromptDismissed = false;
+let resetConfirmed = false;
+
+let savedCarConsumptions = {};
+let selectedFuelType = "benzin";
+
+const fuelTypeConfig = {
+  nafta: {
+    name: "Nafta",
+    consumptionLabel: "Spotřeba (l / 100 km):",
+    priceLabel: "Cena nafty (Kč / l):",
+    consumptionMin: 4,
+    consumptionPlaceholder: 4,
+    consumptionStep: 0.5,
+    priceMin: 36,
+    pricePlaceholder: 36.5,
+    priceStep: 0.1,
+  },
+  benzin: {
+    name: "Benzín",
+    consumptionLabel: "Spotřeba (l / 100 km):",
+    priceLabel: "Cena benzínu (Kč / l):",
+    consumptionMin: 4,
+    consumptionPlaceholder: 4,
+    consumptionStep: 0.5,
+    priceMin: 36,
+    pricePlaceholder: 36.5,
+    priceStep: 0.1,
+  },
+  elektro: {
+    name: "Elektro",
+    consumptionLabel: "Spotřeba (kWh / 100 km):",
+    priceLabel: "Cena elektřiny (Kč / kWh):",
+    consumptionMin: 13,
+    consumptionPlaceholder: 15,
+    consumptionStep: 1,
+    priceMin: 1,
+    pricePlaceholder: 8,
+    priceStep: 0.1,
+  },
+};
+
+function formatConsumption(value) {
+  return String(value).replace(".", ",");
+}
+
+function applySavedCarConsumption() {
+  const savedValue = savedCarConsumptions[selectedFuelType];
+  if (savedValue === undefined) {
+    consumptionInput.value = "";
+    carProfileStatus.textContent = "Moje auto: není nastaveno";
+    saveCarProfileButton.textContent = "Uložit jako Moje auto";
+    return;
+  }
+  consumptionInput.value = String(savedValue);
+  const unit = selectedFuelType === "elektro" ? "kWh/100 km" : "l/100 km";
+  carProfileStatus.textContent = `Moje auto: ${formatConsumption(savedValue)} ${unit}`;
+  saveCarProfileButton.textContent = "Aktualizovat Moje auto";
+}
+
+try {
+  savedCarConsumptions = JSON.parse(localStorage.getItem("fuelCalculatorCarConsumptions") || "{}");
+  if (!savedCarConsumptions || typeof savedCarConsumptions !== "object") {
+    savedCarConsumptions = {};
+  }
+
+  const legacyConsumption = Number(localStorage.getItem("fuelCalculatorCarConsumption"));
+  if (Number.isFinite(legacyConsumption) && legacyConsumption >= 4 && savedCarConsumptions.nafta === undefined) {
+    savedCarConsumptions.nafta = legacyConsumption;
+  }
+} catch (error) {
+  carProfileStatus.textContent = `Profil auta se nepodařilo načíst: ${error.message}`;
+}
+
+applySavedCarConsumption();
+
+saveCarProfileButton.addEventListener("click", () => {
+  const enteredValue = consumptionInput.value.trim() === ""
+    ? Number(consumptionInput.placeholder)
+    : Number(consumptionInput.value);
+
+  if (!Number.isFinite(enteredValue) || enteredValue < Number(consumptionInput.min)) {
+    carProfileStatus.textContent = `Zadej spotřebu alespoň ${consumptionInput.min} l/100 km.`;
+    consumptionInput.focus();
+    return;
+  }
+
+  try {
+    savedCarConsumptions[selectedFuelType] = enteredValue;
+    localStorage.setItem("fuelCalculatorCarConsumptions", JSON.stringify(savedCarConsumptions));
+    consumptionInput.value = String(enteredValue);
+    const unit = selectedFuelType === "elektro" ? "kWh/100 km" : "l/100 km";
+    carProfileStatus.textContent = `Moje auto: ${formatConsumption(enteredValue)} ${unit}`;
+    saveCarProfileButton.textContent = "Aktualizovat Moje auto";
+  } catch (error) {
+    carProfileStatus.textContent = `Profil auta se nepodařilo uložit: ${error.message}`;
+  }
+});
+
+function applyFuelType(fuelType, persist = true) {
+  const config = fuelTypeConfig[fuelType];
+  if (!config) return;
+
+  selectedFuelType = fuelType;
+  document.body.dataset.fuelType = fuelType;
+  fuelTypeButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.fuelType === fuelType));
+  });
+
+  consumptionLabel.textContent = config.consumptionLabel;
+  fuelPriceLabel.textContent = config.priceLabel;
+  consumptionInput.min = String(config.consumptionMin);
+  consumptionInput.step = String(config.consumptionStep);
+  consumptionInput.placeholder = String(config.consumptionPlaceholder);
+  fuelPriceInput.min = String(config.priceMin);
+  fuelPriceInput.step = String(config.priceStep);
+  fuelPriceInput.placeholder = String(config.pricePlaceholder);
+  if (selectedFuelType === "elektro") {
+    resultEnergyLabel.textContent = "Spotřebovaná elektřina:";
+    resultEnergyUnit.textContent = "kWh";
+  } else {
+    resultEnergyLabel.textContent = "Spotřebované palivo:";
+    resultEnergyUnit.textContent = "l";
+  }
+
+  const consumptionMinusButton = consumptionInput.parentElement.querySelector('[data-change="-0.5"], [data-change="-1"]');
+  const consumptionPlusButton = consumptionInput.parentElement.querySelector('[data-change="0.5"], [data-change="1"]');
+  if (consumptionMinusButton) {
+    consumptionMinusButton.dataset.change = String(-config.consumptionStep);
+  }
+  if (consumptionPlusButton) {
+    consumptionPlusButton.dataset.change = String(config.consumptionStep);
+  }
+
+  const fuelPriceMinusButton = fuelPriceInput.parentElement.querySelector('[data-change="-0.1"]');
+  const fuelPricePlusButton = fuelPriceInput.parentElement.querySelector('[data-change="0.1"]');
+  if (fuelPriceMinusButton) fuelPriceMinusButton.dataset.change = "-0.1";
+  if (fuelPricePlusButton) fuelPricePlusButton.dataset.change = "0.1";
+
+  applySavedCarConsumption();
+  consumptionInput.dispatchEvent(new Event("input", { bubbles: true }));
+  fuelPriceInput.dispatchEvent(new Event("input", { bubbles: true }));
+
+  if (persist) {
+    try {
+      localStorage.setItem("fuelCalculatorFuelType", fuelType);
+    } catch (error) {
+      carProfileStatus.textContent = `Druh pohonu se nepodařilo uložit: ${error.message}`;
+    }
+  }
+}
+
+fuelTypeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    applyFuelType(button.dataset.fuelType);
+  });
+});
+
+let initialFuelType = "benzin";
+try {
+  const storedFuelType = localStorage.getItem("fuelCalculatorFuelType");
+  if (fuelTypeConfig[storedFuelType]) {
+    initialFuelType = storedFuelType;
+  }
+} catch (error) {
+  carProfileStatus.textContent = `Druh pohonu se nepodařilo načíst: ${error.message}`;
+}
+applyFuelType(initialFuelType, false);
 
 function applyTheme(theme, persist = false) {
   document.body.dataset.theme = theme;
@@ -175,10 +441,13 @@ function createSavedRouteItem(route, index, className = "") {
   const routeDistance = route.roundTrip
     ? `${route.distance} km (tam i zpět)`
     : `${route.distance} km`;
+  const fuelName = fuelTypeConfig[route.fuelType]?.name;
 
   item.className = className;
   title.textContent = route.name;
-  details.textContent = `${routeDistance} · ${route.liters} l · ${route.total} Kč · ${route.passengers} ${passengerWord}`;
+  const energyUnit = route.fuelType === "elektro" ? "kWh" : "l";
+  const fuelPrefix = fuelName ? `${fuelName} · ` : "";
+  details.textContent = `${fuelPrefix}${routeDistance} · ${route.liters} ${energyUnit}\n${route.total} Kč · ${route.passengers} ${passengerWord}`;
   deleteButton.type = "button";
   deleteButton.className = "delete-route";
   deleteButton.dataset.routeIndex = String(index);
@@ -252,7 +521,10 @@ copyResultButton.addEventListener("click", async () => {
   }
 
   const tripLabel = currentTrip.roundTrip ? "Zpáteční cesta" : "Cesta";
-  const summary = `${tripLabel}: ${currentTrip.distance} km · Spotřebované palivo: ${currentTrip.liters} l · Celkem: ${currentTrip.total} Kč · Na osobu: ${currentTrip.perPerson} Kč`;
+  const fuelName = fuelTypeConfig[currentTrip.fuelType]?.name;
+  const energyLabel = currentTrip.fuelType === "elektro" ? "Spotřebovaná elektřina" : "Spotřebované palivo";
+  const energyUnit = currentTrip.fuelType === "elektro" ? "kWh" : "l";
+  const summary = `${tripLabel}${fuelName ? ` (${fuelName})` : ""}: ${currentTrip.distance} km · ${energyLabel}: ${currentTrip.liters} ${energyUnit} · Celkem: ${currentTrip.total} Kč · Na osobu: ${currentTrip.perPerson} Kč`;
 
   try {
     await navigator.clipboard.writeText(summary);
@@ -291,7 +563,10 @@ function showConfirmation(title, message, confirmText, action, returnFocus) {
   confirmationTitle.textContent = title;
   confirmationMessage.textContent = message;
   acceptConfirmationButton.textContent = confirmText;
-  acceptConfirmationButton.classList.toggle("confirm-danger", confirmText.startsWith("Smazat"));
+  acceptConfirmationButton.classList.toggle(
+    "confirm-danger",
+    confirmText.startsWith("Smazat") || confirmText === "Obnovit"
+  );
   confirmationAction = action;
   confirmationReturnFocus = returnFocus;
   confirmationOverlay.classList.remove("hidden");
@@ -416,7 +691,7 @@ function showFeedbackPrompt() {
   if (feedbackPromptDismissed) return;
   feedbackPrompt.classList.remove("hidden");
   feedbackPrompt.setAttribute("aria-hidden", "false");
-  feedbackPromptHideTimer = window.setTimeout(hideFeedbackPrompt, 20000);
+  feedbackPromptHideTimer = window.setTimeout(hideFeedbackPrompt, 10000);
 }
 
 if ("IntersectionObserver" in window) {
@@ -477,8 +752,6 @@ tripForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const distanceInput = document.querySelector("#distance");
-  const consumptionInput = document.querySelector("#consumption");
-  const fuelPriceInput = document.querySelector("#fuel-price");
 
   const distance = Number(distanceInput.value);
   const consumption = Number(consumptionInput.value) || Number(consumptionInput.placeholder);
@@ -493,6 +766,7 @@ tripForm.addEventListener("submit", (event) => {
   const total = liters * fuelPrice;
   const perPerson = total / passengers;
   currentTrip = {
+    fuelType: selectedFuelType,
     distance: totalDistance,
     roundTrip,
     consumption,
@@ -515,13 +789,39 @@ tripForm.addEventListener("submit", (event) => {
   resultSection.classList.remove("hidden");
 });
 
-tripForm.addEventListener("reset", () => {
+tripForm.addEventListener("reset", (event) => {
+  if (!resetConfirmed) {
+    event.preventDefault();
+    showConfirmation(
+      "Obnovit původní hodnoty?",
+      "Opravdu chceš obnovit původní hodnoty? Uložená spotřeba profilu Moje auto se vymaže.",
+      "Obnovit",
+      () => {
+        savedCarConsumptions = {};
+        try {
+          localStorage.removeItem("fuelCalculatorCarConsumptions");
+          localStorage.removeItem("fuelCalculatorCarConsumption");
+        } catch (error) {
+          carProfileStatus.textContent = `Profil auta se nepodařilo vymazat: ${error.message}`;
+        }
+
+        applyFuelType(selectedFuelType, true);
+        resetConfirmed = true;
+        tripForm.reset();
+        resetConfirmed = false;
+      },
+      resetFormButton
+    );
+    return;
+  }
+
   resultSection.classList.add("hidden");
   currentTrip = null;
   saveStatus.textContent = "";
   copyStatus.textContent = "";
 
   setTimeout(() => {
+    applySavedCarConsumption();
     tripForm.querySelectorAll('input[type="number"]').forEach((input) => {
       input.dispatchEvent(new Event("input", { bubbles: true }));
     });
