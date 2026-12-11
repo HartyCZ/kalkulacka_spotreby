@@ -1,3 +1,307 @@
+const translations = {
+  cs: {
+    documentTitle: "Kalkulačka spotřeby",
+    description: "Jednoduchá online kalkulačka spotřeby paliva, ceny cesty a rozpočítání nákladů mezi spolujezdce.",
+    language: "Jazyk",
+    fuelType: "Druh pohonu",
+    fuelGasoline: "Benzín",
+    fuelDiesel: "Nafta",
+    fuelElectric: "Elektro",
+    themeDarkMode: "Tmavý režim",
+    themeLightMode: "Světlý režim",
+    switchToLight: "Přepnout na světlý režim",
+    switchToDark: "Přepnout na tmavý režim",
+    routeName: "Název trasy (volitelné):",
+    routePlaceholder: "např. Domov -> Práce",
+    distance: "Vzdálenost v jednom směru (km):",
+    decreaseDistance: "Snížit vzdálenost",
+    increaseDistance: "Zvýšit vzdálenost",
+    roundTrip: "Počítat i cestu zpět",
+    consumption: "Spotřeba (l / 100 km):",
+    consumptionElectric: "Spotřeba (kWh / 100 km):",
+    decreaseConsumption: "Snížit spotřebu",
+    increaseConsumption: "Zvýšit spotřebu",
+    priceGasoline: "Cena benzínu (Kč / l):",
+    priceDiesel: "Cena nafty (Kč / l):",
+    priceElectric: "Cena elektřiny (Kč / kWh):",
+    decreaseFuelPrice: "Snížit cenu paliva",
+    increaseFuelPrice: "Zvýšit cenu paliva",
+    passengers: "Počet osob v autě:",
+    removePassenger: "Odebrat osobu",
+    addPassenger: "Přidat osobu",
+    saveCar: "Uložit jako Moje auto",
+    updateCar: "Aktualizovat Moje auto",
+    loadCar: "Načíst Moje auto",
+    carProfileUnset: "Moje auto: není nastaveno",
+    calculate: "Spočítat",
+    reset: "Obnovit původní hodnoty",
+    resultHeading: "Výsledek aktuální cesty",
+    totalDistance: "Celková vzdálenost:",
+    energyFuel: "Spotřebované palivo:",
+    energyElectric: "Spotřebovaná elektřina:",
+    totalPrice: "Celková cena:",
+    pricePerPerson: "Cena na osobu:",
+    currency: "Kč",
+    unitKm: "km",
+    unitL: "l",
+    unitKwh: "kWh",
+    close: "Zavřít",
+    saveRoute: "Uložit trasu",
+    shareResult: "Sdílet výsledek",
+    savedRoutes: "Uložené trasy",
+    deleteAll: "Smazat všechny",
+    feedbackPrompt: "Máš tip na zlepšení? Napiš nám ho!",
+    closeNotice: "Zavřít upozornění",
+    sendTip: "Poslat tip",
+    saveNewRoute: "Uložit novou trasu?",
+    cancel: "Zrušit",
+    continue: "Pokračovat",
+    deleteRouteTitle: "Smazat trasu?",
+    deleteRoute: "Smazat trasu",
+    deleteAllRoutesTitle: "Smazat všechny trasy?",
+    restoreTitle: "Obnovit původní hodnoty?",
+    restoreMessage: "Opravdu chceš obnovit původní hodnoty? Uložená spotřeba profilu Moje auto se vymaže.",
+    restoreButton: "Obnovit",
+    feedbackTitle: "Poslat tip na zlepšení",
+    feedbackDescription: "Zadej svůj e-mail, abychom ti mohli odpovědět. Zprávu odešleme přes FormSubmit bez opuštění stránky.",
+    emailLabel: "Tvůj e-mail pro odpověď",
+    emailInvalid: "Zadej platnou e-mailovou adresu, např. jmeno@example.cz.",
+    messageLabel: "Tvoje zpráva",
+    messagePlaceholder: "Co by šlo zlepšit?",
+    sendMessage: "Odeslat zprávu",
+    sending: "Odesílám…",
+    defaultRouteName: "Trasa {date}",
+    roundTripDistance: "{distance} km (tam i zpět)",
+    oneWayDistance: "{distance} km",
+    passengerOne: "osoba",
+    passengerFew: "osoby",
+    passengerMany: "osob",
+    routeDetails: "{fuelPrefix}{distanceText} · {liters} {energyUnit}\n{total} {currency} · {passengers} {passengerWord}",
+    olderRoutes: "Zobrazit další trasy ({count})",
+    deleteRouteAria: "Smazat trasu {route}",
+    profileValue: "Moje auto: {value} {unit}",
+    minimumConsumption: "Zadej spotřebu alespoň {min} {unit}.",
+    profileLoadError: "Profil auta se nepodařilo načíst: {error}",
+    profileSaveError: "Profil auta se nepodařilo uložit: {error}",
+    profileDeleteError: "Profil auta se nepodařilo vymazat: {error}",
+    fuelTypeSaveError: "Druh pohonu se nepodařilo uložit: {error}",
+    fuelTypeLoadError: "Druh pohonu se nepodařilo načíst: {error}",
+    themeSaveError: "Režim se nepodařilo uložit: {error}",
+    themeLoadError: "Nastavení režimu se nepodařilo načíst: {error}",
+    languageSaveError: "Jazyk se nepodařilo uložit: {error}",
+    languageLoadError: "Jazyk se nepodařilo načíst: {error}",
+    savedRouteFormatError: "Uložená data nemají očekávaný formát.",
+    savedRouteLimitError: "Limit uložených tras se nepodařilo uložit: {error}",
+    savedRoutesLoadError: "Uložené trasy se nepodařilo načíst: {error}",
+    copyUnavailable: "Kopírování není v tomto prohlížeči dostupné.",
+    tripOneWay: "Cesta",
+    tripRoundTrip: "Zpáteční cesta",
+    copyEnergyFuel: "Spotřebované palivo",
+    copyEnergyElectric: "Spotřebovaná elektřina",
+    copySummary: "{tripLabel}{fuelName}: {distance} km · {energyLabel}: {liters} {energyUnit} · Celkem: {total} {currency} · Na osobu: {perPerson} {currency}",
+    copySuccess: "Výsledek byl zkopírován do schránky.",
+    copyError: "Výsledek se nepodařilo zkopírovat: {error}",
+    saveRouteError: "Trasu se nepodařilo uložit: {error}",
+    routeSaved: "Trasa byla uložena.",
+    routeDeleteError: "Trasu se nepodařilo smazat: {error}",
+    routeDeleted: "Trasa byla smazána.",
+    routesDeleteError: "Trasy se nepodařilo smazat: {error}",
+    routesDeleted: "Všechny trasy byly smazány.",
+    saveRouteWarning: "Uložením se nahradí nejstarší trasa.",
+    saveRouteConfirmMessage: "Máš uložené {count} trasy. Nejstarší trasa se nahradí novou.",
+    deleteRouteMessage: "Opravdu chceš smazat trasu „{route}“?",
+    deleteAllRoutesMessage: "Opravdu chceš smazat všech {count} uložených tras?",
+    feedbackMissing: "Vyplň e-mail i zprávu.",
+    feedbackSending: "Odesílám zprávu…",
+    feedbackSubject: "Tip na zlepšení kalkulačky spotřeby paliva",
+    feedbackServerError: "FormSubmit zprávu nepřijal.",
+    feedbackSuccess: "Děkujeme, zpráva byla odeslána.",
+    feedbackError: "Zprávu se nepodařilo odeslat: {error}",
+  },
+  en: {
+    documentTitle: "Fuel Consumption Calculator",
+    description: "A simple online calculator for fuel consumption, trip costs, and splitting expenses between passengers.",
+    language: "Language",
+    fuelType: "Fuel type",
+    fuelGasoline: "Petrol",
+    fuelDiesel: "Diesel",
+    fuelElectric: "Electric",
+    themeDarkMode: "Dark mode",
+    themeLightMode: "Light mode",
+    switchToLight: "Switch to light mode",
+    switchToDark: "Switch to dark mode",
+    routeName: "Route name (optional):",
+    routePlaceholder: "e.g. Home -> Work",
+    distance: "One-way distance (km):",
+    decreaseDistance: "Decrease distance",
+    increaseDistance: "Increase distance",
+    roundTrip: "Include return trip",
+    consumption: "Consumption (l / 100 km):",
+    consumptionElectric: "Consumption (kWh / 100 km):",
+    decreaseConsumption: "Decrease consumption",
+    increaseConsumption: "Increase consumption",
+    priceGasoline: "Petrol price (€ / l):",
+    priceDiesel: "Diesel price (€ / l):",
+    priceElectric: "Electricity price (€ / kWh):",
+    decreaseFuelPrice: "Decrease fuel price",
+    increaseFuelPrice: "Increase fuel price",
+    passengers: "Number of people in the car:",
+    removePassenger: "Remove one person",
+    addPassenger: "Add one person",
+    saveCar: "Save as My car",
+    updateCar: "Update My car",
+    loadCar: "Load My car",
+    carProfileUnset: "My car: not set",
+    calculate: "Calculate",
+    reset: "Reset values",
+    resultHeading: "Trip result",
+    totalDistance: "Total distance:",
+    energyFuel: "Fuel consumed:",
+    energyElectric: "Electricity consumed:",
+    totalPrice: "Total cost:",
+    pricePerPerson: "Cost per person:",
+    currency: "€",
+    unitKm: "km",
+    unitL: "l",
+    unitKwh: "kWh",
+    close: "Close",
+    saveRoute: "Save route",
+    shareResult: "Share result",
+    savedRoutes: "Saved routes",
+    deleteAll: "Delete all",
+    feedbackPrompt: "Have a suggestion? Send it to us!",
+    closeNotice: "Dismiss notification",
+    sendTip: "Send feedback",
+    saveNewRoute: "Save a new route?",
+    cancel: "Cancel",
+    continue: "Continue",
+    deleteRouteTitle: "Delete route?",
+    deleteRoute: "Delete route",
+    deleteAllRoutesTitle: "Delete all routes?",
+    restoreTitle: "Reset values?",
+    restoreMessage: "Are you sure you want to reset the values? The saved My car consumption profile will be deleted.",
+    restoreButton: "Reset",
+    feedbackTitle: "Send feedback",
+    feedbackDescription: "Enter your email so we can reply. Your message will be sent via FormSubmit without leaving the page.",
+    emailLabel: "Your email address",
+    emailInvalid: "Enter a valid email address, e.g. name@example.com.",
+    messageLabel: "Your message",
+    messagePlaceholder: "What could we improve?",
+    sendMessage: "Send message",
+    sending: "Sending…",
+    defaultRouteName: "Route {date}",
+    roundTripDistance: "{distance} km (round trip)",
+    oneWayDistance: "{distance} km",
+    passengerOne: "person",
+    passengerFew: "people",
+    passengerMany: "people",
+    routeDetails: "{fuelPrefix}{distanceText} · {liters} {energyUnit}\n{total} {currency} · {passengers} {passengerWord}",
+    olderRoutes: "Show older routes ({count})",
+    deleteRouteAria: "Delete route {route}",
+    profileValue: "My car: {value} {unit}",
+    minimumConsumption: "Enter consumption of at least {min} {unit}.",
+    profileLoadError: "Could not load car profile: {error}",
+    profileSaveError: "Could not save car profile: {error}",
+    profileDeleteError: "Could not delete car profile: {error}",
+    fuelTypeSaveError: "Could not save fuel type: {error}",
+    fuelTypeLoadError: "Could not load fuel type: {error}",
+    themeSaveError: "Could not save theme: {error}",
+    themeLoadError: "Could not load theme: {error}",
+    languageSaveError: "Could not save language: {error}",
+    languageLoadError: "Could not load language: {error}",
+    savedRouteFormatError: "Saved route data has an unexpected format.",
+    savedRouteLimitError: "Could not save the saved-route limit: {error}",
+    savedRoutesLoadError: "Could not load saved routes: {error}",
+    copyUnavailable: "Copying is not available in this browser.",
+    tripOneWay: "Trip",
+    tripRoundTrip: "Round trip",
+    copyEnergyFuel: "Fuel consumed",
+    copyEnergyElectric: "Electricity consumed",
+    copySummary: "{tripLabel}{fuelName}: {distance} km · {energyLabel}: {liters} {energyUnit} · Total: {total} {currency} · Per person: {perPerson} {currency}",
+    copySuccess: "The result was copied to the clipboard.",
+    copyError: "Could not copy the result: {error}",
+    saveRouteError: "Could not save the route: {error}",
+    routeSaved: "Route saved.",
+    routeDeleteError: "Could not delete the route: {error}",
+    routeDeleted: "Route deleted.",
+    routesDeleteError: "Could not delete routes: {error}",
+    routesDeleted: "All routes deleted.",
+    saveRouteWarning: "Saving will replace the oldest route.",
+    saveRouteConfirmMessage: "You have {count} saved routes. The oldest route will be replaced.",
+    deleteRouteMessage: "Are you sure you want to delete the route “{route}”?",
+    deleteAllRoutesMessage: "Are you sure you want to delete all {count} saved routes?",
+    feedbackMissing: "Enter both your email and a message.",
+    feedbackSending: "Sending your message…",
+    feedbackSubject: "Fuel consumption calculator feedback",
+    feedbackServerError: "FormSubmit did not accept the message.",
+    feedbackSuccess: "Thank you, your message has been sent.",
+    feedbackError: "Could not send the message: {error}",
+  },
+};
+
+let currentLanguage = "cs";
+let languageLoadError = null;
+// The English interface converts displayed prices using the requested fixed rate.
+const CZK_PER_EUR = 24.5;
+const translatedElements = new Map();
+try {
+  const savedLanguage = localStorage.getItem("fuelCalculatorLanguage");
+  if (savedLanguage === "cs" || savedLanguage === "en") currentLanguage = savedLanguage;
+} catch (error) {
+  languageLoadError = error;
+}
+
+function t(key, values = {}) {
+  const template = translations[currentLanguage][key];
+  if (template === undefined) throw new Error(`Missing ${currentLanguage} translation: ${key}`);
+  return template.replace(/\{(\w+)\}/g, (match, name) => (
+    Object.hasOwn(values, name) ? String(values[name]) : match
+  ));
+}
+
+function setTranslatedText(element, key, values = {}) {
+  translatedElements.set(element, { key, values });
+  element.textContent = t(key, values);
+}
+
+function clearTranslatedText(element) {
+  translatedElements.delete(element);
+  element.textContent = "";
+}
+
+function formatNumber(value, decimals) {
+  return currentLanguage === "cs"
+    ? value.toFixed(decimals).replace(".", ",")
+    : value.toFixed(decimals);
+}
+
+function getFuelPriceSettings(config) {
+  if (currentLanguage === "cs") {
+    return {
+      min: config.priceMin,
+      placeholder: config.pricePlaceholder,
+      step: config.priceStep,
+    };
+  }
+
+  return {
+    min: Math.ceil((config.priceMin / CZK_PER_EUR) * 100) / 100,
+    placeholder: Number((config.pricePlaceholder / CZK_PER_EUR).toFixed(2)),
+    step: 0.01,
+  };
+}
+
+function applyFuelPriceSettings(config) {
+  const settings = getFuelPriceSettings(config);
+  fuelPriceInput.min = String(settings.min);
+  fuelPriceInput.step = String(settings.step);
+  fuelPriceInput.placeholder = String(settings.placeholder);
+
+  fuelPriceInput.parentElement.querySelectorAll('[data-counter="fuel-price"]').forEach((button) => {
+    button.dataset.change = String(Math.sign(Number(button.dataset.change)) * settings.step);
+  });
+}
+
 const passengersInput = document.querySelector("#passengers");
 const minusButton = document.querySelector("#passengers-minus");
 const plusButton = document.querySelector("#passengers-plus");
@@ -202,6 +506,7 @@ const acceptConfirmationButton = document.querySelector("#accept-confirmation");
 const themeToggleButton = document.querySelector("#theme-toggle");
 const themeStatus = document.querySelector("#theme-status");
 const fuelTypeButtons = document.querySelectorAll(".fuel-type-option");
+const languageButtons = document.querySelectorAll(".language-option");
 const consumptionLabel = document.querySelector("#consumption-label");
 const fuelPriceLabel = document.querySelector("#fuel-price-label");
 const fuelPriceInput = document.querySelector("#fuel-price");
@@ -233,9 +538,9 @@ let selectedFuelType = "benzin";
 
 const fuelTypeConfig = {
   nafta: {
-    name: "Nafta",
-    consumptionLabel: "Spotřeba (l / 100 km):",
-    priceLabel: "Cena nafty (Kč / l):",
+    nameKey: "fuelDiesel",
+    consumptionLabelKey: "consumption",
+    priceLabelKey: "priceDiesel",
     consumptionMin: 3,
     consumptionPlaceholder: 3,
     consumptionStep: 0.1,
@@ -244,9 +549,9 @@ const fuelTypeConfig = {
     priceStep: 0.1,
   },
   benzin: {
-    name: "Benzín",
-    consumptionLabel: "Spotřeba (l / 100 km):",
-    priceLabel: "Cena benzínu (Kč / l):",
+    nameKey: "fuelGasoline",
+    consumptionLabelKey: "consumption",
+    priceLabelKey: "priceGasoline",
     consumptionMin: 4,
     consumptionPlaceholder: 4,
     consumptionStep: 0.1,
@@ -255,9 +560,9 @@ const fuelTypeConfig = {
     priceStep: 0.1,
   },
   elektro: {
-    name: "Elektro",
-    consumptionLabel: "Spotřeba (kWh / 100 km):",
-    priceLabel: "Cena elektřiny (Kč / kWh):",
+    nameKey: "fuelElectric",
+    consumptionLabelKey: "consumptionElectric",
+    priceLabelKey: "priceElectric",
     consumptionMin: 13,
     consumptionPlaceholder: 13,
     consumptionStep: 1,
@@ -268,7 +573,7 @@ const fuelTypeConfig = {
 };
 
 function formatConsumption(value) {
-  return String(value).replace(".", ",");
+  return formatNumber(Number(value), 1).replace(currentLanguage === "cs" ? /,0$/ : /\.0$/, "");
 }
 
 function applySavedCarConsumption() {
@@ -276,14 +581,17 @@ function applySavedCarConsumption() {
   loadCarProfileButton.disabled = savedValue === undefined;
   if (savedValue === undefined) {
     consumptionInput.value = "";
-    carProfileStatus.textContent = "Moje auto: není nastaveno";
-    saveCarProfileButton.textContent = "Uložit jako Moje auto";
+    setTranslatedText(carProfileStatus, "carProfileUnset");
+    setTranslatedText(saveCarProfileButton, "saveCar");
     return;
   }
   consumptionInput.value = String(savedValue);
   const unit = selectedFuelType === "elektro" ? "kWh/100 km" : "l/100 km";
-  carProfileStatus.textContent = `Moje auto: ${formatConsumption(savedValue)} ${unit}`;
-  saveCarProfileButton.textContent = "Aktualizovat Moje auto";
+  setTranslatedText(carProfileStatus, "profileValue", {
+    value: formatConsumption(savedValue),
+    unit,
+  });
+  setTranslatedText(saveCarProfileButton, "updateCar");
 }
 
 loadCarProfileButton.addEventListener("click", () => {
@@ -302,7 +610,7 @@ try {
     savedCarConsumptions.nafta = legacyConsumption;
   }
 } catch (error) {
-  carProfileStatus.textContent = `Profil auta se nepodařilo načíst: ${error.message}`;
+  setTranslatedText(carProfileStatus, "profileLoadError", { error: error.message });
 }
 
 applySavedCarConsumption();
@@ -313,7 +621,11 @@ saveCarProfileButton.addEventListener("click", () => {
     : Number(consumptionInput.value);
 
   if (!Number.isFinite(enteredValue) || enteredValue < Number(consumptionInput.min)) {
-    carProfileStatus.textContent = `Zadej spotřebu alespoň ${consumptionInput.min} l/100 km.`;
+    const unit = selectedFuelType === "elektro" ? "kWh/100 km" : "l/100 km";
+    setTranslatedText(carProfileStatus, "minimumConsumption", {
+      min: consumptionInput.min,
+      unit,
+    });
     consumptionInput.focus();
     return;
   }
@@ -323,11 +635,14 @@ saveCarProfileButton.addEventListener("click", () => {
     localStorage.setItem("fuelCalculatorCarConsumptions", JSON.stringify(savedCarConsumptions));
     consumptionInput.value = String(enteredValue);
     const unit = selectedFuelType === "elektro" ? "kWh/100 km" : "l/100 km";
-    carProfileStatus.textContent = `Moje auto: ${formatConsumption(enteredValue)} ${unit}`;
-    saveCarProfileButton.textContent = "Aktualizovat Moje auto";
+    setTranslatedText(carProfileStatus, "profileValue", {
+      value: formatConsumption(enteredValue),
+      unit,
+    });
+    setTranslatedText(saveCarProfileButton, "updateCar");
     loadCarProfileButton.disabled = false;
   } catch (error) {
-    carProfileStatus.textContent = `Profil auta se nepodařilo uložit: ${error.message}`;
+    setTranslatedText(carProfileStatus, "profileSaveError", { error: error.message });
   }
 });
 
@@ -342,20 +657,18 @@ function applyFuelType(fuelType, persist = true) {
     button.setAttribute("aria-pressed", String(button.dataset.fuelType === fuelType));
   });
 
-  consumptionLabel.textContent = config.consumptionLabel;
-  fuelPriceLabel.textContent = config.priceLabel;
+  setTranslatedText(consumptionLabel, config.consumptionLabelKey);
+  setTranslatedText(fuelPriceLabel, config.priceLabelKey);
   consumptionInput.min = String(config.consumptionMin);
   consumptionInput.step = String(config.consumptionStep);
   consumptionInput.placeholder = String(config.consumptionPlaceholder);
-  fuelPriceInput.min = String(config.priceMin);
-  fuelPriceInput.step = String(config.priceStep);
-  fuelPriceInput.placeholder = String(config.pricePlaceholder);
+  applyFuelPriceSettings(config);
   if (selectedFuelType === "elektro") {
-    resultEnergyLabel.textContent = "Spotřebovaná elektřina:";
-    resultEnergyUnit.textContent = "kWh";
+    setTranslatedText(resultEnergyLabel, "energyElectric");
+    setTranslatedText(resultEnergyUnit, "unitKwh");
   } else {
-    resultEnergyLabel.textContent = "Spotřebované palivo:";
-    resultEnergyUnit.textContent = "l";
+    setTranslatedText(resultEnergyLabel, "energyFuel");
+    setTranslatedText(resultEnergyUnit, "unitL");
   }
 
   const consumptionMinusButton = consumptionInput.parentElement.querySelector('[data-change="-0.5"], [data-change="-1"]');
@@ -366,11 +679,6 @@ function applyFuelType(fuelType, persist = true) {
   if (consumptionPlusButton) {
     consumptionPlusButton.dataset.change = String(config.consumptionStep);
   }
-
-  const fuelPriceMinusButton = fuelPriceInput.parentElement.querySelector('[data-change="-0.1"]');
-  const fuelPricePlusButton = fuelPriceInput.parentElement.querySelector('[data-change="0.1"]');
-  if (fuelPriceMinusButton) fuelPriceMinusButton.dataset.change = "-0.1";
-  if (fuelPricePlusButton) fuelPricePlusButton.dataset.change = "0.1";
 
   applySavedCarConsumption();
   if (fuelTypeChanged) fuelPriceInput.value = "";
@@ -387,7 +695,7 @@ function applyFuelType(fuelType, persist = true) {
     try {
       localStorage.setItem("fuelCalculatorFuelType", fuelType);
     } catch (error) {
-      carProfileStatus.textContent = `Druh pohonu se nepodařilo uložit: ${error.message}`;
+      setTranslatedText(carProfileStatus, "fuelTypeSaveError", { error: error.message });
     }
   }
 }
@@ -405,7 +713,7 @@ try {
     initialFuelType = storedFuelType;
   }
 } catch (error) {
-  carProfileStatus.textContent = `Druh pohonu se nepodařilo načíst: ${error.message}`;
+  setTranslatedText(carProfileStatus, "fuelTypeLoadError", { error: error.message });
 }
 applyFuelType(initialFuelType, false);
 
@@ -414,16 +722,82 @@ function applyTheme(theme, persist = false) {
   const isDark = theme === "dark";
   themeToggleButton.dataset.theme = theme;
   themeToggleButton.setAttribute("aria-pressed", String(isDark));
-  themeToggleButton.title = isDark
-    ? "Přepnout na světlý režim"
-    : "Přepnout na tmavý režim";
+  themeToggleButton.setAttribute("aria-label", t(isDark ? "themeLightMode" : "themeDarkMode"));
+  themeToggleButton.title = t(isDark ? "switchToLight" : "switchToDark");
 
   if (persist) {
     try {
       localStorage.setItem("fuelCalculatorTheme", theme);
-      themeStatus.textContent = "";
+      if (translatedElements.get(themeStatus)?.key === "themeSaveError") {
+        clearTranslatedText(themeStatus);
+      }
     } catch (error) {
-      themeStatus.textContent = `Režim se nepodařilo uložit: ${error.message}`;
+      setTranslatedText(themeStatus, "themeSaveError", { error: error.message });
+    }
+  }
+}
+
+function applyLanguage(language, persist = false) {
+  if (!translations[language]) return;
+
+  const previousLanguage = currentLanguage;
+  const enteredFuelPrice = fuelPriceInput.value.trim() === "" ? null : Number(fuelPriceInput.value);
+  if (previousLanguage !== language && enteredFuelPrice !== null && Number.isFinite(enteredFuelPrice)) {
+    const priceInCzk = previousLanguage === "en"
+      ? enteredFuelPrice * CZK_PER_EUR
+      : enteredFuelPrice;
+    const convertedPrice = language === "en"
+      ? priceInCzk / CZK_PER_EUR
+      : priceInCzk;
+    fuelPriceInput.value = String(Number(convertedPrice.toFixed(language === "en" ? 2 : 1)));
+  }
+
+  currentLanguage = language;
+  document.documentElement.lang = language;
+  languageButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  });
+
+  document.title = t("documentTitle");
+  document.querySelector("#page-description").content = t("description");
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = t(element.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    element.placeholder = t(element.dataset.i18nPlaceholder);
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+    element.title = t(element.dataset.i18nTitle);
+  });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
+  });
+  translatedElements.forEach(({ key, values }, element) => {
+    element.textContent = t(key, values);
+  });
+
+  const config = fuelTypeConfig[selectedFuelType];
+  setTranslatedText(consumptionLabel, config.consumptionLabelKey);
+  setTranslatedText(fuelPriceLabel, config.priceLabelKey);
+  applyFuelPriceSettings(config);
+  fuelPriceInput.dispatchEvent(new Event("input", { bubbles: true }));
+  setTranslatedText(
+    resultEnergyLabel,
+    selectedFuelType === "elektro" ? "energyElectric" : "energyFuel"
+  );
+  setTranslatedText(resultEnergyUnit, selectedFuelType === "elektro" ? "unitKwh" : "unitL");
+  applyTheme(document.body.dataset.theme);
+  if (currentTrip && !resultSection.classList.contains("hidden")) calculateTrip();
+  renderSavedRoutes();
+
+  if (persist) {
+    try {
+      localStorage.setItem("fuelCalculatorLanguage", language);
+      if (translatedElements.get(themeStatus)?.key === "languageSaveError") {
+        clearTranslatedText(themeStatus);
+      }
+    } catch (error) {
+      setTranslatedText(themeStatus, "languageSaveError", { error: error.message });
     }
   }
 }
@@ -438,7 +812,7 @@ try {
     initialTheme = savedTheme;
   }
 } catch (error) {
-  themeStatus.textContent = `Nastavení režimu se nepodařilo načíst: ${error.message}`;
+  setTranslatedText(themeStatus, "themeLoadError", { error: error.message });
 }
 
 applyTheme(initialTheme);
@@ -452,28 +826,63 @@ function createSavedRouteItem(route, index, className = "") {
   const title = document.createElement("strong");
   const details = document.createElement("span");
   const deleteButton = document.createElement("button");
-  const passengerWord = route.passengers === 1
-    ? "osoba"
-    : route.passengers >= 2 && route.passengers <= 4
-      ? "osoby"
-      : "osob";
-  const routeDistance = route.roundTrip
-    ? `${route.distance} km (tam i zpět)`
-    : `${route.distance} km`;
-  const fuelName = fuelTypeConfig[route.fuelType]?.name;
+  const passengerWord = currentLanguage === "en"
+    ? (route.passengers === 1 ? t("passengerOne") : t("passengerMany"))
+    : route.passengers === 1
+      ? t("passengerOne")
+      : route.passengers >= 2 && route.passengers <= 4
+        ? t("passengerFew")
+        : t("passengerMany");
+  const routeDistance = t(route.roundTrip ? "roundTripDistance" : "oneWayDistance", {
+    distance: route.distance,
+  });
+  const fuelName = fuelTypeConfig[route.fuelType]
+    ? t(fuelTypeConfig[route.fuelType].nameKey)
+    : "";
 
   item.className = className;
   title.textContent = route.name;
-  const energyUnit = route.fuelType === "elektro" ? "kWh" : "l";
+  const energyUnit = t(route.fuelType === "elektro" ? "unitKwh" : "unitL");
   const fuelPrefix = fuelName ? `${fuelName} · ` : "";
-  details.textContent = `${fuelPrefix}${routeDistance} · ${route.liters} ${energyUnit}\n${route.total} Kč · ${route.passengers} ${passengerWord}`;
+  details.textContent = t("routeDetails", {
+    fuelPrefix,
+    distanceText: routeDistance,
+    liters: formatStoredNumber(route.liters, 1),
+    energyUnit,
+    total: formatCurrencyAmount(route.total, route.currency || "CZK"),
+    currency: t("currency"),
+    passengers: route.passengers,
+    passengerWord,
+  });
   deleteButton.type = "button";
   deleteButton.className = "delete-route";
   deleteButton.dataset.routeIndex = String(index);
-  deleteButton.setAttribute("aria-label", `Smazat trasu ${route.name}`);
+  deleteButton.setAttribute("aria-label", t("deleteRouteAria", { route: route.name }));
   deleteButton.textContent = "×";
   item.append(title, details, deleteButton);
   return item;
+}
+
+function formatStoredNumber(value, decimals) {
+  const numericValue = typeof value === "number"
+    ? value
+    : Number(String(value).replace(",", "."));
+  return Number.isFinite(numericValue) ? formatNumber(numericValue, decimals) : String(value);
+}
+
+function formatCurrencyAmount(value, savedCurrency = "CZK") {
+  const numericValue = typeof value === "number"
+    ? value
+    : Number(String(value).replace(",", "."));
+  if (!Number.isFinite(numericValue)) return String(value);
+
+  const amountInCzk = savedCurrency === "EUR"
+    ? numericValue * CZK_PER_EUR
+    : numericValue;
+  const currentAmount = currentLanguage === "en"
+    ? amountInCzk / CZK_PER_EUR
+    : amountInCzk;
+  return formatNumber(currentAmount, 2);
 }
 
 function renderSavedRoutes() {
@@ -492,19 +901,20 @@ function renderSavedRoutes() {
     olderRouteList.append(createSavedRouteItem(route, index));
   });
 
-  olderRoutesSummary.textContent = `Zobrazit další trasy (${olderRoutes.length})`;
+  setTranslatedText(olderRoutesSummary, "olderRoutes", { count: olderRoutes.length });
   olderRoutesMenu.classList.toggle("hidden", olderRoutes.length === 0);
   savedRoutesSection.classList.toggle("hidden", savedRoutes.length === 0);
 }
 
-function persistRouteChanges(updatedRoutes, errorLabel) {
+function persistRouteChanges(updatedRoutes, errorKey) {
   try {
     localStorage.setItem("fuelCalculatorRoutes", JSON.stringify(updatedRoutes));
     savedRoutes = updatedRoutes;
     renderSavedRoutes();
+    clearTranslatedText(savedRoutesStatus);
     return true;
   } catch (error) {
-    savedRoutesStatus.textContent = `${errorLabel}: ${error.message}`;
+    setTranslatedText(savedRoutesStatus, errorKey, { error: error.message });
     return false;
   }
 }
@@ -512,7 +922,7 @@ function persistRouteChanges(updatedRoutes, errorLabel) {
 try {
   const storedRoutes = JSON.parse(localStorage.getItem("fuelCalculatorRoutes") || "[]");
   if (!Array.isArray(storedRoutes)) {
-    throw new TypeError("Uložená data nemají očekávaný formát.");
+    throw new TypeError(t("savedRouteFormatError"));
   }
   savedRoutes = storedRoutes.slice(-maxSavedRoutes);
   renderSavedRoutes();
@@ -520,11 +930,11 @@ try {
     try {
       localStorage.setItem("fuelCalculatorRoutes", JSON.stringify(savedRoutes));
     } catch (error) {
-      saveStatus.textContent = `Limit uložených tras se nepodařilo uložit: ${error.message}`;
+      setTranslatedText(saveStatus, "savedRouteLimitError", { error: error.message });
     }
   }
 } catch (error) {
-  saveStatus.textContent = `Uložené trasy se nepodařilo načíst: ${error.message}`;
+  setTranslatedText(saveStatus, "savedRoutesLoadError", { error: error.message });
 }
 
 document.querySelector("#close-result").addEventListener("click", () => {
@@ -535,21 +945,33 @@ copyResultButton.addEventListener("click", async () => {
   if (!currentTrip) return;
 
   if (!navigator.clipboard?.writeText) {
-    copyStatus.textContent = "Kopírování není v tomto prohlížeči dostupné.";
+    setTranslatedText(copyStatus, "copyUnavailable");
     return;
   }
 
-  const tripLabel = currentTrip.roundTrip ? "Zpáteční cesta" : "Cesta";
-  const fuelName = fuelTypeConfig[currentTrip.fuelType]?.name;
-  const energyLabel = currentTrip.fuelType === "elektro" ? "Spotřebovaná elektřina" : "Spotřebované palivo";
-  const energyUnit = currentTrip.fuelType === "elektro" ? "kWh" : "l";
-  const summary = `${tripLabel}${fuelName ? ` (${fuelName})` : ""}: ${currentTrip.distance} km · ${energyLabel}: ${currentTrip.liters} ${energyUnit} · Celkem: ${currentTrip.total} Kč · Na osobu: ${currentTrip.perPerson} Kč`;
+  const tripLabel = t(currentTrip.roundTrip ? "tripRoundTrip" : "tripOneWay");
+  const fuelName = fuelTypeConfig[currentTrip.fuelType]
+    ? ` (${t(fuelTypeConfig[currentTrip.fuelType].nameKey)})`
+    : "";
+  const energyLabel = t(currentTrip.fuelType === "elektro" ? "copyEnergyElectric" : "copyEnergyFuel");
+  const energyUnit = t(currentTrip.fuelType === "elektro" ? "unitKwh" : "unitL");
+  const summary = t("copySummary", {
+    tripLabel,
+    fuelName,
+    distance: currentTrip.distance,
+    energyLabel,
+    liters: formatStoredNumber(currentTrip.liters, 1),
+    energyUnit,
+    total: formatStoredNumber(currentTrip.total, 2),
+    currency: t("currency"),
+    perPerson: formatStoredNumber(currentTrip.perPerson, 2),
+  });
 
   try {
     await navigator.clipboard.writeText(summary);
-    copyStatus.textContent = "Výsledek byl zkopírován do schránky.";
+    setTranslatedText(copyStatus, "copySuccess");
   } catch (error) {
-    copyStatus.textContent = `Výsledek se nepodařilo zkopírovat: ${error.message}`;
+    setTranslatedText(copyStatus, "copyError", { error: error.message });
   }
 });
 
@@ -558,13 +980,15 @@ function saveCurrentRoute() {
 
   const route = {
     ...currentTrip,
-    name: routeNameInput.value.trim() || `Trasa ${new Date().toLocaleDateString("cs-CZ")}`,
+    name: routeNameInput.value.trim() || t("defaultRouteName", {
+      date: new Date().toLocaleDateString(currentLanguage === "cs" ? "cs-CZ" : "en-US"),
+    }),
   };
 
   const updatedRoutes = [...savedRoutes, route].slice(-maxSavedRoutes);
 
-  if (persistRouteChanges(updatedRoutes, "Trasu se nepodařilo uložit")) {
-    saveStatus.textContent = "Trasa byla uložena.";
+  if (persistRouteChanges(updatedRoutes, "saveRouteError")) {
+    setTranslatedText(saveStatus, "routeSaved");
     saveRouteButton.disabled = true;
     resultSection.classList.add("hidden");
   }
@@ -578,13 +1002,13 @@ function closeConfirmation(restoreFocus = true) {
   if (restoreFocus) returnFocus?.focus();
 }
 
-function showConfirmation(title, message, confirmText, action, returnFocus) {
-  confirmationTitle.textContent = title;
-  confirmationMessage.textContent = message;
-  acceptConfirmationButton.textContent = confirmText;
+function showConfirmation(titleKey, messageKey, confirmTextKey, action, returnFocus, messageValues = {}) {
+  setTranslatedText(confirmationTitle, titleKey);
+  setTranslatedText(confirmationMessage, messageKey, messageValues);
+  setTranslatedText(acceptConfirmationButton, confirmTextKey);
   acceptConfirmationButton.classList.toggle(
     "confirm-danger",
-    confirmText.startsWith("Smazat") || confirmText === "Obnovit"
+    confirmTextKey === "deleteRoute" || confirmTextKey === "deleteAll" || confirmTextKey === "restoreButton"
   );
   confirmationAction = action;
   confirmationReturnFocus = returnFocus;
@@ -597,16 +1021,17 @@ function confirmDeleteRoute(index, returnFocus) {
   if (!route) return;
 
   showConfirmation(
-    "Smazat trasu?",
-    `Opravdu chceš smazat trasu „${route.name}“?`,
-    "Smazat trasu",
+    "deleteRouteTitle",
+    "deleteRouteMessage",
+    "deleteRoute",
     () => {
       const updatedRoutes = savedRoutes.filter((_, routeIndex) => routeIndex !== index);
-      if (persistRouteChanges(updatedRoutes, "Trasu se nepodařilo smazat")) {
-        savedRoutesStatus.textContent = "Trasa byla smazána.";
+      if (persistRouteChanges(updatedRoutes, "routeDeleteError")) {
+        setTranslatedText(savedRoutesStatus, "routeDeleted");
       }
     },
-    returnFocus
+    returnFocus,
+    { route: route.name }
   );
 }
 
@@ -622,11 +1047,12 @@ saveRouteButton.addEventListener("click", () => {
 
   if (savedRoutes.length >= maxSavedRoutes) {
     showConfirmation(
-      "Uložit novou trasu?",
-      "Máš uložené 3 trasy. Nejstarší trasa se nahradí novou.",
-      "Pokračovat",
+      "saveNewRoute",
+      "saveRouteConfirmMessage",
+      "continue",
       saveCurrentRoute,
-      saveRouteButton
+      saveRouteButton,
+      { count: maxSavedRoutes }
     );
     return;
   }
@@ -639,15 +1065,16 @@ olderRouteList.addEventListener("click", handleDeleteRouteClick);
 
 deleteAllRoutesButton.addEventListener("click", () => {
   showConfirmation(
-    "Smazat všechny trasy?",
-    `Opravdu chceš smazat všech ${savedRoutes.length} uložených tras?`,
-    "Smazat všechny",
+    "deleteAllRoutesTitle",
+    "deleteAllRoutesMessage",
+    "deleteAll",
     () => {
-      if (persistRouteChanges([], "Trasy se nepodařilo smazat")) {
-        savedRoutesStatus.textContent = "";
+      if (persistRouteChanges([], "routesDeleteError")) {
+        setTranslatedText(savedRoutesStatus, "routesDeleted");
       }
     },
-    deleteAllRoutesButton
+    deleteAllRoutesButton,
+    { count: savedRoutes.length }
   );
 });
 
@@ -732,7 +1159,7 @@ closeFeedbackPromptButton.addEventListener("click", () => {
 
 feedbackOpenButton.addEventListener("click", () => {
   hideFeedbackPrompt(false);
-  feedbackStatus.textContent = "";
+  clearTranslatedText(feedbackStatus);
   feedbackOverlay.classList.remove("hidden");
   feedbackEmailInput.focus();
 });
@@ -743,14 +1170,14 @@ feedbackForm.addEventListener("submit", async (event) => {
   const email = feedbackEmailInput.value.trim();
   const message = feedbackMessage.value.trim();
   if (!email || !message) {
-    feedbackStatus.textContent = "Vyplň e-mail i zprávu.";
+    setTranslatedText(feedbackStatus, "feedbackMissing");
     (!email ? feedbackEmailInput : feedbackMessage).focus();
     return;
   }
 
   feedbackSubmitButton.disabled = true;
-  feedbackSubmitButton.textContent = "Odesílám…";
-  feedbackStatus.textContent = "Odesílám zprávu…";
+  setTranslatedText(feedbackSubmitButton, "sending");
+  setTranslatedText(feedbackStatus, "feedbackSending");
 
   try {
     const response = await fetch("https://formsubmit.co/ajax/wextemko@gmail.com", {
@@ -762,23 +1189,23 @@ feedbackForm.addEventListener("submit", async (event) => {
       body: JSON.stringify({
         email,
         _replyto: email,
-        _subject: "Tip na zlepšení kalkulačky spotřeby paliva",
+        _subject: t("feedbackSubject"),
         message,
       }),
     });
     const result = await response.json();
 
     if (!response.ok || (result?.success !== true && result?.success !== "true")) {
-      throw new Error(result?.message || "FormSubmit zprávu nepřijal.");
+      throw new Error(result?.message || t("feedbackServerError"));
     }
 
     feedbackForm.reset();
-    feedbackStatus.textContent = "Děkujeme, zpráva byla odeslána.";
+    setTranslatedText(feedbackStatus, "feedbackSuccess");
   } catch (error) {
-    feedbackStatus.textContent = `Zprávu se nepodařilo odeslat: ${error.message}`;
+    setTranslatedText(feedbackStatus, "feedbackError", { error: error.message });
   } finally {
     feedbackSubmitButton.disabled = false;
-    feedbackSubmitButton.textContent = "Odeslat zprávu";
+    setTranslatedText(feedbackSubmitButton, "sendMessage");
   }
 });
 
@@ -810,26 +1237,29 @@ function calculateTrip() {
   const perPerson = total / passengers;
   currentTrip = {
     fuelType: selectedFuelType,
+    currency: currentLanguage === "en" ? "EUR" : "CZK",
     distance: totalDistance,
     roundTrip,
     consumption,
     fuelPrice,
     passengers,
-    liters: liters.toFixed(1).replace(".", ","),
-    total: total.toFixed(2).replace(".", ","),
-    perPerson: perPerson.toFixed(2).replace(".", ","),
+    liters: formatNumber(liters, 1),
+    total: formatNumber(total, 2),
+    perPerson: formatNumber(perPerson, 2),
   };
 
   resultDistance.textContent = String(totalDistance);
-  resultLiters.textContent = liters.toFixed(1).replace(".", ",");
-  resultTotal.textContent = total.toFixed(2).replace(".", ",");
-  resultPerson.textContent = perPerson.toFixed(2).replace(".", ",");
+  resultLiters.textContent = formatNumber(liters, 1);
+  resultTotal.textContent = formatNumber(total, 2);
+  resultPerson.textContent = formatNumber(perPerson, 2);
   resultPersonRow.classList.toggle("hidden", passengers === 1);
-  copyStatus.textContent = "";
+  clearTranslatedText(copyStatus);
   saveRouteButton.disabled = false;
-  saveStatus.textContent = savedRoutes.length >= maxSavedRoutes
-    ? "Uložením se nahradí nejstarší trasa."
-    : "";
+  if (savedRoutes.length >= maxSavedRoutes) {
+    setTranslatedText(saveStatus, "saveRouteWarning");
+  } else {
+    clearTranslatedText(saveStatus);
+  }
   resultSection.classList.remove("hidden");
   return true;
 }
@@ -843,16 +1273,16 @@ tripForm.addEventListener("reset", (event) => {
   if (!resetConfirmed) {
     event.preventDefault();
     showConfirmation(
-      "Obnovit původní hodnoty?",
-      "Opravdu chceš obnovit původní hodnoty? Uložená spotřeba profilu Moje auto se vymaže.",
-      "Obnovit",
+      "restoreTitle",
+      "restoreMessage",
+      "restoreButton",
       () => {
         savedCarConsumptions = {};
         try {
           localStorage.removeItem("fuelCalculatorCarConsumptions");
           localStorage.removeItem("fuelCalculatorCarConsumption");
         } catch (error) {
-          carProfileStatus.textContent = `Profil auta se nepodařilo vymazat: ${error.message}`;
+          setTranslatedText(carProfileStatus, "profileDeleteError", { error: error.message });
         }
 
         applyFuelType(selectedFuelType, true);
@@ -867,8 +1297,8 @@ tripForm.addEventListener("reset", (event) => {
 
   resultSection.classList.add("hidden");
   currentTrip = null;
-  saveStatus.textContent = "";
-  copyStatus.textContent = "";
+  clearTranslatedText(saveStatus);
+  clearTranslatedText(copyStatus);
 
   setTimeout(() => {
     applySavedCarConsumption();
@@ -877,3 +1307,14 @@ tripForm.addEventListener("reset", (event) => {
     });
   });
 });
+
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    applyLanguage(button.dataset.language, true);
+  });
+});
+
+applyLanguage(currentLanguage);
+if (languageLoadError) {
+  setTranslatedText(themeStatus, "languageLoadError", { error: languageLoadError.message });
+}

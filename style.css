@@ -92,6 +92,50 @@ h1 {
   pointer-events: auto;
 }
 
+.header-settings {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.language-switch {
+  display: flex;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.2rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  background: rgba(226, 232, 240, 0.82);
+}
+
+.language-option {
+  min-width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 32px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.language-option[aria-pressed="true"] {
+  background: var(--fuel-accent, #2563eb);
+  color: #fff;
+}
+
+.language-option:hover,
+.language-option:active {
+  filter: none;
+  box-shadow: none;
+  transform: none;
+}
+
 .fuel-type-switch {
   position: relative;
   display: flex;
@@ -174,6 +218,11 @@ body[data-fuel-type="elektro"] .fuel-type-option[aria-pressed="true"] {
 }
 
 body[data-fuel-type] .fuel-type-switch {
+  border-color: var(--fuel-accent-border);
+  box-shadow: 0 8px 20px var(--fuel-accent-soft);
+}
+
+body[data-fuel-type] .language-switch {
   border-color: var(--fuel-accent-border);
   box-shadow: 0 8px 20px var(--fuel-accent-soft);
 }
@@ -1222,7 +1271,8 @@ button:active {
 
 @media (max-width: 360px) {
   .fuel-type-switch {
-    max-width: calc(100% - 86px);
+    min-width: 0;
+    max-width: calc(100% - 156px);
   }
 
   .fuel-type-option {
@@ -1377,11 +1427,25 @@ body[data-theme="dark"] .fuel-type-switch {
   background: rgba(15, 23, 42, 0.86);
 }
 
+body[data-theme="dark"] .language-switch {
+  border-color: var(--fuel-accent-border, rgba(148, 163, 184, 0.3));
+  background: rgba(15, 23, 42, 0.86);
+}
+
 body[data-theme="dark"] .fuel-type-option {
   color: #94a3b8;
 }
 
+body[data-theme="dark"] .language-option {
+  color: #94a3b8;
+}
+
 body[data-theme="dark"] .fuel-type-option[aria-pressed="true"] {
+  color: #fff;
+  background: var(--fuel-accent);
+}
+
+body[data-theme="dark"] .language-option[aria-pressed="true"] {
   color: #fff;
   background: var(--fuel-accent);
 }
