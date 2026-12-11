@@ -180,6 +180,7 @@ const routeNameInput = document.querySelector("#route-name");
 const roundTripInput = document.querySelector("#round-trip");
 const consumptionInput = document.querySelector("#consumption");
 const saveCarProfileButton = document.querySelector("#save-car-profile");
+const loadCarProfileButton = document.querySelector("#load-car-profile");
 const carProfileStatus = document.querySelector("#car-profile-status");
 const saveRouteButton = document.querySelector("#save-route");
 const copyResultButton = document.querySelector("#copy-result");
@@ -208,11 +209,13 @@ const feedbackOpenButton = document.querySelector("#feedback-open");
 const feedbackPrompt = document.querySelector("#feedback-prompt");
 const closeFeedbackPromptButton = document.querySelector("#close-feedback-prompt");
 const feedbackOverlay = document.querySelector("#feedback-overlay");
+const feedbackForm = document.querySelector("#feedback-form");
+const feedbackEmailInput = document.querySelector("#feedback-email-address");
 const feedbackMessage = document.querySelector("#feedback-message");
 const feedbackStatus = document.querySelector("#feedback-status");
 const closeFeedbackButton = document.querySelector("#close-feedback");
 const cancelFeedbackButton = document.querySelector("#cancel-feedback");
-const feedbackEmailLink = document.querySelector("#feedback-email");
+const feedbackSubmitButton = document.querySelector("#feedback-submit");
 const maxSavedRoutes = 3;
 let currentTrip = null;
 let savedRoutes = [];
@@ -232,9 +235,9 @@ const fuelTypeConfig = {
     name: "Nafta",
     consumptionLabel: "Spotřeba (l / 100 km):",
     priceLabel: "Cena nafty (Kč / l):",
-    consumptionMin: 4,
-    consumptionPlaceholder: 4,
-    consumptionStep: 0.5,
+    consumptionMin: 3,
+    consumptionPlaceholder: 3,
+    consumptionStep: 0.1,
     priceMin: 36,
     pricePlaceholder: 36.5,
     priceStep: 0.1,
@@ -255,7 +258,7 @@ const fuelTypeConfig = {
     consumptionLabel: "Spotřeba (kWh / 100 km):",
     priceLabel: "Cena elektřiny (Kč / kWh):",
     consumptionMin: 13,
-    consumptionPlaceholder: 15,
+    consumptionPlaceholder: 13,
     consumptionStep: 1,
     priceMin: 1,
     pricePlaceholder: 8,
@@ -269,6 +272,7 @@ function formatConsumption(value) {
 
 function applySavedCarConsumption() {
   const savedValue = savedCarConsumptions[selectedFuelType];
+  loadCarProfileButton.disabled = savedValue === undefined;
   if (savedValue === undefined) {
     consumptionInput.value = "";
     carProfileStatus.textContent = "Moje auto: není nastaveno";
@@ -280,6 +284,11 @@ function applySavedCarConsumption() {
   carProfileStatus.textContent = `Moje auto: ${formatConsumption(savedValue)} ${unit}`;
   saveCarProfileButton.textContent = "Aktualizovat Moje auto";
 }
+
+loadCarProfileButton.addEventListener("click", () => {
+  applySavedCarConsumption();
+  consumptionInput.dispatchEvent(new Event("input", { bubbles: true }));
+});
 
 try {
   savedCarConsumptions = JSON.parse(localStorage.getItem("fuelCalculatorCarConsumptions") || "{}");
@@ -315,6 +324,7 @@ saveCarProfileButton.addEventListener("click", () => {
     const unit = selectedFuelType === "elektro" ? "kWh/100 km" : "l/100 km";
     carProfileStatus.textContent = `Moje auto: ${formatConsumption(enteredValue)} ${unit}`;
     saveCarProfileButton.textContent = "Aktualizovat Moje auto";
+    loadCarProfileButton.disabled = false;
   } catch (error) {
     carProfileStatus.textContent = `Profil auta se nepodařilo uložit: ${error.message}`;
   }
@@ -324,6 +334,7 @@ function applyFuelType(fuelType, persist = true) {
   const config = fuelTypeConfig[fuelType];
   if (!config) return;
 
+  const fuelTypeChanged = selectedFuelType !== fuelType;
   selectedFuelType = fuelType;
   document.body.dataset.fuelType = fuelType;
   fuelTypeButtons.forEach((button) => {
@@ -361,8 +372,15 @@ function applyFuelType(fuelType, persist = true) {
   if (fuelPricePlusButton) fuelPricePlusButton.dataset.change = "0.1";
 
   applySavedCarConsumption();
+  if (fuelTypeChanged) fuelPriceInput.value = "";
   consumptionInput.dispatchEvent(new Event("input", { bubbles: true }));
   fuelPriceInput.dispatchEvent(new Event("input", { bubbles: true }));
+
+  if (fuelTypeChanged && !resultSection.classList.contains("hidden") && !calculateTrip()) {
+    currentTrip = null;
+    resultSection.classList.add("hidden");
+    saveRouteButton.disabled = true;
+  }
 
   if (persist) {
     try {
@@ -547,7 +565,6 @@ function saveCurrentRoute() {
   if (persistRouteChanges(updatedRoutes, "Trasu se nepodařilo uložit")) {
     saveStatus.textContent = "Trasa byla uložena.";
     saveRouteButton.disabled = true;
-    resultSection.classList.add("hidden");
   }
 }
 
@@ -714,29 +731,53 @@ closeFeedbackPromptButton.addEventListener("click", () => {
 feedbackOpenButton.addEventListener("click", () => {
   hideFeedbackPrompt(false);
   feedbackStatus.textContent = "";
-  updateFeedbackEmailLink();
   feedbackOverlay.classList.remove("hidden");
-  feedbackMessage.focus();
+  feedbackEmailInput.focus();
 });
 
-function updateFeedbackEmailLink() {
-  const subject = encodeURIComponent("Tip na zlepšení kalkulačky spotřeby paliva");
-  const message = encodeURIComponent(feedbackMessage.value.trim());
-  feedbackEmailLink.href = `mailto:wextemko@gmail.com?subject=${subject}&body=${message}`;
-}
+feedbackForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-feedbackMessage.addEventListener("input", updateFeedbackEmailLink);
-
-feedbackEmailLink.addEventListener("click", (event) => {
-  if (!feedbackMessage.value.trim()) {
-    event.preventDefault();
-    feedbackStatus.textContent = "Napiš nejdřív svůj tip.";
-    feedbackMessage.focus();
+  const email = feedbackEmailInput.value.trim();
+  const message = feedbackMessage.value.trim();
+  if (!email || !message) {
+    feedbackStatus.textContent = "Vyplň e-mail i zprávu.";
+    (!email ? feedbackEmailInput : feedbackMessage).focus();
     return;
   }
 
-  updateFeedbackEmailLink();
-  feedbackStatus.textContent = "Otevírám e-mail s předvyplněnou zprávou.";
+  feedbackSubmitButton.disabled = true;
+  feedbackSubmitButton.textContent = "Odesílám…";
+  feedbackStatus.textContent = "Odesílám zprávu…";
+
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/wextemko@gmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        _replyto: email,
+        _subject: "Tip na zlepšení kalkulačky spotřeby paliva",
+        message,
+      }),
+    });
+    const result = await response.json();
+
+    if (!response.ok || (result?.success !== true && result?.success !== "true")) {
+      throw new Error(result?.message || "FormSubmit zprávu nepřijal.");
+    }
+
+    feedbackForm.reset();
+    feedbackStatus.textContent = "Děkujeme, zpráva byla odeslána.";
+  } catch (error) {
+    feedbackStatus.textContent = `Zprávu se nepodařilo odeslat: ${error.message}`;
+  } finally {
+    feedbackSubmitButton.disabled = false;
+    feedbackSubmitButton.textContent = "Odeslat zprávu";
+  }
 });
 
 closeFeedbackButton.addEventListener("click", closeFeedback);
@@ -748,9 +789,7 @@ feedbackOverlay.addEventListener("click", (event) => {
   }
 });
 
-tripForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
+function calculateTrip() {
   const distanceInput = document.querySelector("#distance");
 
   const distance = Number(distanceInput.value);
@@ -759,7 +798,7 @@ tripForm.addEventListener("submit", (event) => {
   const passengers = Number(passengersInput.value);
   const roundTrip = roundTripInput.checked;
 
-  if (Number.isNaN(distance) || distance <= 0 || passengers <= 0) return;
+  if (Number.isNaN(distance) || distance <= 0 || passengers <= 0) return false;
 
   const totalDistance = distance * (roundTrip ? 2 : 1);
   const liters = totalDistance * consumption / 100;
@@ -787,6 +826,12 @@ tripForm.addEventListener("submit", (event) => {
     ? "Uložením se nahradí nejstarší trasa."
     : "";
   resultSection.classList.remove("hidden");
+  return true;
+}
+
+tripForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  calculateTrip();
 });
 
 tripForm.addEventListener("reset", (event) => {

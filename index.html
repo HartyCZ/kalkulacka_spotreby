@@ -45,18 +45,19 @@
         </button>
     </div>
     <main>
-        <header class="page-header">
-            <h1>Kalkulačka spotřeby paliva</h1>
-            <p id="theme-status" class="theme-status" aria-live="polite"></p>
-        </header>
+        <div class="calculator-content">
+            <header class="page-header">
+                <h1>Kalkulačka spotřeby paliva</h1>
+                <p id="theme-status" class="theme-status" aria-live="polite"></p>
+            </header>
 
             <form id="trip">
-                <label>
+                <label class="route-name-field">
                     Název trasy (volitelné):
                     <input type="text" id="route-name" placeholder="např. Domov -> Práce">
                 </label>
 
-                <label>
+                <label class="distance-field">
                     Vzdálenost v jednom směru (km):
                     <span class="number-counter">
                         <button type="button" data-counter="distance" data-change="-1" aria-label="Snížit vzdálenost">−</button>
@@ -70,7 +71,7 @@
                     <span>Počítat i cestu zpět</span>
                 </label>
 
-                <label>
+                <label class="consumption-field">
                     <span id="consumption-label">Spotřeba (l / 100 km):</span>
                     <span class="number-counter">
                         <button type="button" data-counter="consumption" data-change="-0.1" aria-label="Snížit spotřebu">−</button>
@@ -78,12 +79,8 @@
                         <button type="button" data-counter="consumption" data-change="0.1" aria-label="Zvýšit spotřebu">+</button>
                     </span>
                 </label>
-                <div class="car-profile">
-                    <button type="button" id="save-car-profile" class="save-car-profile">Uložit jako Moje auto</button>
-                    <span id="car-profile-status" class="car-profile-status" aria-live="polite">Moje auto: není nastaveno</span>
-                </div>
 
-                <label>
+                <label class="fuel-price-field">
                     <span id="fuel-price-label">Cena paliva (Kč / l):</span>
                     <span class="number-counter">
                         <button type="button" data-counter="fuel-price" data-change="-0.1" aria-label="Snížit cenu paliva">−</button>
@@ -92,7 +89,7 @@
                     </span>
                 </label>
 
-                <label>
+                <label class="passengers-field">
                     Počet osob v autě:
                     <span class="passenger-counter">
                         <button type="button" id="passengers-minus" aria-label="Odebrat osobu">−</button>
@@ -101,38 +98,47 @@
                     </span>
                 </label>
 
+                <div class="car-profile">
+                    <div class="car-profile-actions">
+                        <button type="button" id="save-car-profile" class="save-car-profile">Uložit jako Moje auto</button>
+                        <button type="button" id="load-car-profile" class="load-car-profile" disabled>Načíst Moje auto</button>
+                    </div>
+                    <span id="car-profile-status" class="car-profile-status" aria-live="polite">Moje auto: není nastaveno</span>
+                </div>
+
                 <div class="form-actions">
                     <button type="submit">Spočítat</button>
                     <button type="reset" id="reset-form" class="form-reset">Obnovit původní hodnoty</button>
                 </div>
              </form>
 
-        <section id="result" class="card hidden">
-            <h2>Výsledek aktuální cesty</h2>
-            <p>
-                <span>Celková vzdálenost:</span>
-                <span class="result-value"><strong id="result-distance">0</strong><span>km</span></span>
-            </p>
-            <p>
-                <span id="result-energy-label">Spotřebované palivo:</span>
-                <span class="result-value"><strong id="result-liters">0</strong><span id="result-energy-unit">l</span></span>
-            </p>
-            <p>
-                <span>Celková cena:</span>
-                <span class="result-value"><strong id="result-total">0</strong><span>Kč</span></span>
-            </p>
-            <p>
-                <span>Cena na osobu:</span>
-                <span class="result-value"><strong id="result-person">0</strong><span>Kč</span></span>
-            </p>
-            <div class="result-actions">
-                <button type="button" id="close-result" class="button-secondary">Zavřít</button>
-                <button type="button" id="save-route">Uložit trasu</button>
-                <button type="button" id="copy-result" class="button-copy">Sdílet výsledek</button>
-            </div>
-            <p id="copy-status" class="copy-status" aria-live="polite"></p>
-            <p id="save-status" class="save-status" aria-live="polite"></p>
-        </section>
+            <section id="result" class="card hidden">
+                <h2>Výsledek aktuální cesty</h2>
+                <p>
+                    <span>Celková vzdálenost:</span>
+                    <span class="result-value"><strong id="result-distance">0</strong><span>km</span></span>
+                </p>
+                <p>
+                    <span id="result-energy-label">Spotřebované palivo:</span>
+                    <span class="result-value"><strong id="result-liters">0</strong><span id="result-energy-unit">l</span></span>
+                </p>
+                <p>
+                    <span>Celková cena:</span>
+                    <span class="result-value"><strong id="result-total">0</strong><span>Kč</span></span>
+                </p>
+                <p>
+                    <span>Cena na osobu:</span>
+                    <span class="result-value"><strong id="result-person">0</strong><span>Kč</span></span>
+                </p>
+                <div class="result-actions">
+                    <button type="button" id="close-result" class="button-secondary">Zavřít</button>
+                    <button type="button" id="save-route">Uložit trasu</button>
+                    <button type="button" id="copy-result" class="button-copy">Sdílet výsledek</button>
+                </div>
+                <p id="copy-status" class="copy-status" aria-live="polite"></p>
+                <p id="save-status" class="save-status" aria-live="polite"></p>
+            </section>
+        </div>
 
         <section id="saved-routes" class="saved-routes hidden">
             <div class="saved-routes-header">
@@ -193,15 +199,24 @@
             <button type="button" id="close-feedback" class="feedback-close" aria-label="Zavřít">×</button>
             <h2 id="feedback-title">Poslat tip na zlepšení</h2>
             <p id="feedback-description">
-                Napiš svůj návrh. Otevře se e-mail s předvyplněnou zprávou, kterou můžeš zkontrolovat a odeslat.
+                Zadej svůj e-mail, abychom ti mohli odpovědět. Zprávu odešleme přes FormSubmit bez opuštění stránky.
             </p>
             <form id="feedback-form" class="feedback-form">
+                <label for="feedback-email-address">Tvůj e-mail pro odpověď</label>
+                <input
+                    type="email"
+                    id="feedback-email-address"
+                    name="email"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                >
                 <label for="feedback-message">Tvoje zpráva</label>
-                <textarea id="feedback-message" maxlength="1000" placeholder="Co by šlo zlepšit?" required></textarea>
+                <textarea id="feedback-message" name="message" maxlength="1000" placeholder="Co by šlo zlepšit?" required></textarea>
                 <p id="feedback-status" class="feedback-status" aria-live="polite"></p>
                 <div class="confirm-actions feedback-actions">
                     <button type="button" id="cancel-feedback" class="confirm-cancel">Zrušit</button>
-                    <a id="feedback-email" class="feedback-email" href="mailto:wextemko@gmail.com">Otevřít e-mail</a>
+                    <button type="submit" id="feedback-submit" class="feedback-submit">Odeslat zprávu</button>
                 </div>
             </form>
         </section>
