@@ -138,11 +138,11 @@ h1 {
 }
 
 body[data-fuel-type="benzin"] {
-  --fuel-accent: #b85c5c;
-  --fuel-accent-hover: #a64f4f;
-  --fuel-accent-soft: rgba(184, 92, 92, 0.1);
-  --fuel-accent-border: rgba(184, 92, 92, 0.28);
-  --fuel-background-glow: rgba(184, 92, 92, 0.16);
+  --fuel-accent: #2563eb;
+  --fuel-accent-hover: #1d4ed8;
+  --fuel-accent-soft: rgba(37, 99, 235, 0.1);
+  --fuel-accent-border: rgba(37, 99, 235, 0.28);
+  --fuel-background-glow: rgba(37, 99, 235, 0.16);
 }
 
 body[data-fuel-type="nafta"] {
@@ -1180,6 +1180,10 @@ button:active {
 }
 
 .hidden {
+  display: none;
+}
+
+.card p.hidden {
   display: none;
 }
 

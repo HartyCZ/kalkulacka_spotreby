@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulačka spotřeby paliva</title>
+    <title>Kalkulačka spotřeby</title>
     <meta name="description" content="Jednoduchá online kalkulačka spotřeby paliva, ceny cesty a rozpočítání nákladů mezi spolujezdce.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
@@ -49,7 +49,7 @@
     <main>
         <div class="calculator-content">
             <header class="page-header">
-                <h1>Kalkulačka spotřeby paliva</h1>
+                <h1>Kalkulačka spotřeby</h1>
                 <p id="theme-status" class="theme-status" aria-live="polite"></p>
             </header>
 
@@ -63,7 +63,7 @@
                     Vzdálenost v jednom směru (km):
                     <span class="number-counter">
                         <button type="button" data-counter="distance" data-change="-1" aria-label="Snížit vzdálenost">−</button>
-                        <input type="number" id="distance" step="1" min="1" placeholder="100" required>
+                        <input type="number" id="distance" step="1" min="1" placeholder="100">
                         <button type="button" data-counter="distance" data-change="1" aria-label="Zvýšit vzdálenost">+</button>
                     </span>
                 </label>
@@ -77,7 +77,7 @@
                     <span id="consumption-label">Spotřeba (l / 100 km):</span>
                     <span class="number-counter">
                         <button type="button" data-counter="consumption" data-change="-0.1" aria-label="Snížit spotřebu">−</button>
-                        <input type="number" id="consumption" step="0.1" min="4" placeholder="4" required>
+                        <input type="number" id="consumption" step="0.1" min="4" placeholder="4">
                         <button type="button" data-counter="consumption" data-change="0.1" aria-label="Zvýšit spotřebu">+</button>
                     </span>
                 </label>
@@ -86,7 +86,7 @@
                     <span id="fuel-price-label">Cena paliva (Kč / l):</span>
                     <span class="number-counter">
                         <button type="button" data-counter="fuel-price" data-change="-0.1" aria-label="Snížit cenu paliva">−</button>
-                        <input type="number" id="fuel-price" step="0.1" min="36" placeholder="36.5" required>
+                        <input type="number" id="fuel-price" step="0.1" min="36" placeholder="36.5">
                         <button type="button" data-counter="fuel-price" data-change="0.1" aria-label="Zvýšit cenu paliva">+</button>
                     </span>
                 </label>
@@ -128,7 +128,7 @@
                     <span>Celková cena:</span>
                     <span class="result-value"><strong id="result-total">0</strong><span>Kč</span></span>
                 </p>
-                <p>
+                <p id="result-person-row">
                     <span>Cena na osobu:</span>
                     <span class="result-value"><strong id="result-person">0</strong><span>Kč</span></span>
                 </p>
@@ -211,6 +211,8 @@
                     name="email"
                     autocomplete="email"
                     maxlength="254"
+                    pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                    title="Zadej platnou e-mailovou adresu, např. jmeno@example.cz."
                     required
                 >
                 <label for="feedback-message">Tvoje zpráva</label>

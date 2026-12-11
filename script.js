@@ -176,6 +176,7 @@ const resultEnergyLabel = document.querySelector("#result-energy-label");
 const resultEnergyUnit = document.querySelector("#result-energy-unit");
 const resultTotal = document.querySelector("#result-total");
 const resultPerson = document.querySelector("#result-person");
+const resultPersonRow = document.querySelector("#result-person-row");
 const routeNameInput = document.querySelector("#route-name");
 const roundTripInput = document.querySelector("#round-trip");
 const consumptionInput = document.querySelector("#consumption");
@@ -248,7 +249,7 @@ const fuelTypeConfig = {
     priceLabel: "Cena benzínu (Kč / l):",
     consumptionMin: 4,
     consumptionPlaceholder: 4,
-    consumptionStep: 0.5,
+    consumptionStep: 0.1,
     priceMin: 36,
     pricePlaceholder: 36.5,
     priceStep: 0.1,
@@ -565,6 +566,7 @@ function saveCurrentRoute() {
   if (persistRouteChanges(updatedRoutes, "Trasu se nepodařilo uložit")) {
     saveStatus.textContent = "Trasa byla uložena.";
     saveRouteButton.disabled = true;
+    resultSection.classList.add("hidden");
   }
 }
 
@@ -792,7 +794,9 @@ feedbackOverlay.addEventListener("click", (event) => {
 function calculateTrip() {
   const distanceInput = document.querySelector("#distance");
 
-  const distance = Number(distanceInput.value);
+  const distance = distanceInput.value.trim() === ""
+    ? Number(distanceInput.placeholder)
+    : Number(distanceInput.value);
   const consumption = Number(consumptionInput.value) || Number(consumptionInput.placeholder);
   const fuelPrice = Number(fuelPriceInput.value) || Number(fuelPriceInput.placeholder);
   const passengers = Number(passengersInput.value);
@@ -820,6 +824,7 @@ function calculateTrip() {
   resultLiters.textContent = liters.toFixed(1).replace(".", ",");
   resultTotal.textContent = total.toFixed(2).replace(".", ",");
   resultPerson.textContent = perPerson.toFixed(2).replace(".", ",");
+  resultPersonRow.classList.toggle("hidden", passengers === 1);
   copyStatus.textContent = "";
   saveRouteButton.disabled = false;
   saveStatus.textContent = savedRoutes.length >= maxSavedRoutes
