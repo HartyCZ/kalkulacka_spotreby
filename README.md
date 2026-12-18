@@ -1,6 +1,6 @@
 # Kalkulačka spotřeby - Šimon Hartman
 
-Responzivní webová kalkulačka pro výpočet spotřeby a ceny cestního pohonu pro osobní vozidlo. Projekt podporuje benzín, naftu i elektřinu a celý výpočet probíhá lokálně v prohlížeči.
+Responzivní webová kalkulačka pro výpočet spotřeby a ceny cestního pohonu pro osobní vozidlo. Projekt podporuje benzín, naftu i elektřinu a celý výpočet probíhá lokálně v prohlížeči. Aplikace je stále ve vývoji.
 
 Projekt byl naprogramován pomocí vibe codingu. [Otevřít webovou aplikaci](https://hartycz.github.io/kalkulacka_spotreby/).
 
