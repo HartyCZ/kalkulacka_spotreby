@@ -26,25 +26,19 @@ Aplikace také umožňuje volit cestu tam a zpět, uložit vlastní profil spot�
 ## Postup řešení a myšlenková mapa
 
 ```mermaid
-mindmap
-  root((Kalkulace cesty))
-    Uživatel zadá vstupy
-      Výběr pohonu
-      Kontrola platnosti vstupů
-        Ne
-          Zobrazení omezení a výzvy k opravě
-        Ano
-          Výpočet celkové vzdálenosti
-            Výpočet spotřeby energie
-              Výpočet celkové ceny
-                Výpočet ceny na osobu
-                  Zobrazení výsledku
-                    Uložit trasu?
-                      Ne
-                        Konec
-                      Ano
-                        Uložení do localStorage
-                          Seznam uložených tras
+flowchart TD
+    A[Uživatel zadá vstupy] --> B[Výběr pohonu]
+    B --> C{Platné vstupy?}
+    C -->|Ne| D[Zobrazení omezení / výzva k opravě]
+    C -->|Ano| E[Vypočítat celkovou vzdálenost]
+    E --> F[Vypočítat spotřebu energie]
+    F --> G[Vypočítat celkovou cenu]
+    G --> H[Vypočítat cenu na osobu]
+    H --> I[Zobrazení výsledku]
+    I --> J{Uložit trasu?}
+    J -->|Ne| K[Konec]
+    J -->|Ano| L[Uložit do localStorage]
+    L --> M[Zobrazit seznam uložených tras]
 ```
 
 ## Výpočet
