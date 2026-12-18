@@ -39,6 +39,8 @@ flowchart TD
     J -->|Ne| K[Konec]
     J -->|Ano| L[Uložit do localStorage]
     L --> M[Zobrazit seznam uložených tras]
+```
+
 ## Výpočet
 
 | Pojem | Vzorec | Výsledek |
